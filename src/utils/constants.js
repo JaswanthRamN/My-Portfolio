@@ -167,6 +167,12 @@ export const SKILLS = {
     'Advanced Excel',
     'KPI Development',
   ],
+  'Business Systems': [
+    'Salesforce (CRM)',
+    'NetSuite (ERP)',
+    'CRM & ERP Data Integration',
+    'Stakeholder Reporting',
+  ],
   'Data Engineering': [
     'ETL/ELT Pipelines',
     'dbt',
@@ -189,12 +195,6 @@ export const SKILLS = {
     'Hypothesis Testing',
     'A/B Testing',
   ],
-  'Business Systems': [
-    'Salesforce (CRM)',
-    'NetSuite (ERP)',
-    'CRM & ERP Data Integration',
-    'Stakeholder Reporting',
-  ],
   'Machine Learning': [
     'Random Forest',
     'Gradient Boosting',
@@ -203,6 +203,7 @@ export const SKILLS = {
     'Feature Engineering',
   ],
 };
+
 
 // Professional Experience (without company-specific metrics that need tailoring)
 export const EXPERIENCE = [

@@ -151,6 +151,9 @@ export default function HeroSection() {
             className="text-base md:text-lg font-semibold uppercase tracking-[0.25em] text-gray-300 mb-5"
           >
             {PERSONAL_INFO.name}
+            <span className="block mt-2 text-xs md:text-sm tracking-[0.2em] text-cyan-400/80">
+              Data Analyst · CRM · ERP · Supply Chain
+            </span>
           </motion.p>
 
           {/* Main Headline */}
