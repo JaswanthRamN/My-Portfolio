@@ -108,6 +108,35 @@ function ProjectCard({ project, index }) {
               )}
             </div>
 
+            {/* Key Findings */}
+            {project.findings && (
+              <div className="mb-8 p-5 rounded-xl border border-cyan-500/20" style={{ background: 'rgba(0, 212, 255, 0.04)' }}>
+                <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300/80 mb-4">
+                  What I found
+                  <span className="normal-case tracking-normal font-medium text-gray-500">(synthetic data)</span>
+                </h4>
+                <ul className="space-y-3">
+                  {project.findings.map((point, i) => (
+                    <li key={i} className="flex items-start gap-3">
+                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-400/70 flex-shrink-0" />
+                      <span className="text-gray-300 leading-relaxed text-sm">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Details (collapsed by default; content stays in the page HTML) */}
+            <button
+              type="button"
+              onClick={() => setIsExpanded((v) => !v)}
+              aria-expanded={isExpanded}
+              className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 hover:text-cyan-200 transition-colors"
+            >
+              {isExpanded ? 'Hide details' : 'Read details: context, approach, what I built'}
+              <FaArrowRight className={`w-3 h-3 transition-transform ${isExpanded ? '-rotate-90' : 'rotate-90'}`} />
+            </button>
+            <div className={isExpanded ? 'block' : 'hidden'}>
             <div className="mb-8">
               {/* Context & Approach */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -130,24 +159,6 @@ function ProjectCard({ project, index }) {
               </div>
             </div>
 
-            {/* Key Findings */}
-            {project.findings && (
-              <div className="mb-8 p-5 rounded-xl border border-cyan-500/20" style={{ background: 'rgba(0, 212, 255, 0.04)' }}>
-                <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300/80 mb-4">
-                  What I found
-                  <span className="normal-case tracking-normal font-medium text-gray-500">(synthetic data)</span>
-                </h4>
-                <ul className="space-y-3">
-                  {project.findings.map((point, i) => (
-                    <li key={i} className="flex items-start gap-3">
-                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-cyan-400/70 flex-shrink-0" />
-                      <span className="text-gray-300 leading-relaxed text-sm">{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
             {/* Impact Points */}
             <div className="mb-8">
               <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400/70 mb-4">
@@ -168,6 +179,8 @@ function ProjectCard({ project, index }) {
                   </motion.li>
                 ))}
               </ul>
+            </div>
+
             </div>
 
             {/* Bottom: Metrics + Tech */}
