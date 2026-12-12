@@ -13,9 +13,9 @@ export const HERO = {
   headline: 'Turning data into decisions that drive business outcomes',
   subheadline: 'Data Analyst with 4+ years in sales, operations and supply chain analytics. I connect CRM and ERP data, automate reporting, and build the dashboards teams use to decide.',
   impactStats: [
-    { value: '45%', label: 'reduction in manual reporting time' },
-    { value: '500K+', label: 'records processed monthly' },
-    { value: '6+', label: 'production dashboards deployed' },
+    { value: '45%', label: 'reduction in manual reporting time · at work' },
+    { value: '500K+', label: 'records processed monthly · at work' },
+    { value: '6+', label: 'production dashboards deployed · at work' },
   ],
 };
 
@@ -33,7 +33,7 @@ export const PROJECTS = [
       'Control Tower with fill-rate trends, SKU stockout heatmaps, supplier performance, and low-stock alerts',
       'Immutable simulation run history with recovery-time analysis, tested in CI',
     ],
-    findings: ['Orders filled on time fell from 99% to 85% when a key supplier shut down during a demand spike','Total cost nearly tripled ($34K → $95K), driven almost entirely by shortage cost','Fill rate was back to its normal level 11 days after the disruption ended','Across 30 simulated runs, extra safety stock plus a backup supplier lifted disrupted fill rate from 85% to 92%'],
+    findings: ['Orders filled on time fell from 99% to 85% (average of 30 runs) when a key supplier shut down during a demand spike','Total cost nearly tripled ($34K → $94K), driven almost entirely by shortage cost','Fill rate returned to the baseline in a median of 10 days (29 of 30 runs recovered)','Across 30 simulated runs, extra safety stock plus a backup supplier lifted disrupted fill rate from 85% to 92%'],
     metrics: { 'fill rate': '99% → 85%', 'total cost': '≈ 3×' },
     stack: ['Python', 'PostgreSQL', 'FastAPI', 'Streamlit', 'Docker'],
     github: 'https://github.com/JaswanthRamN/supply-chain-digital-twin',
