@@ -5,7 +5,6 @@ import { motion, useInView, useMotionValue, useSpring, useTransform } from 'fram
 import { PROJECTS } from '@/utils/constants';
 import { FaGithub, FaChartLine, FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa';
 import { AnimatedSection, AnimatedItem } from './AnimatedSection';
-import Image from 'next/image';
 
 const accentColors = ['#00d4ff', '#7b61ff', '#ff6b9d'];
 
@@ -108,19 +107,6 @@ function ProjectCard({ project, index }) {
                 </motion.a>
               )}
             </div>
-
-            {project.image && (
-              <div className="mb-8 rounded-xl overflow-hidden border border-dark-700/30 bg-white">
-                <Image
-                  src={project.image.src}
-                  alt={project.image.alt}
-                  width={project.image.width}
-                  height={project.image.height}
-                  sizes="(max-width: 1152px) 100vw, 1072px"
-                  className="w-full h-auto"
-                />
-              </div>
-            )}
 
             <div className="mb-8">
               {/* Context & Approach */}
