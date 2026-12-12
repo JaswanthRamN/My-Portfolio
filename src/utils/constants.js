@@ -250,7 +250,7 @@ export const EDUCATION = [
     degree: 'Master of Science in Information Systems',
     institution: 'University of Maryland, Baltimore County (UMBC)',
     location: 'Baltimore, MD',
-    period: 'Dec 2024 · STEM-designated',
+    period: 'Jan 2023 – Dec 2024 · STEM-designated',
   },
   {
     degree: 'Bachelor of Technology in Automobile Engineering',
