@@ -20,7 +20,7 @@ All site content lives in [`src/utils/constants.js`](src/utils/constants.js):
 | --- | --- |
 | `PERSONAL_INFO` | Name, title, contact links |
 | `HERO` | Headline, subheadline, impact stats |
-| `PROJECTS` | Project cards: title, context, approach, impact, metrics, stack, GitHub link |
+| `PROJECTS` | Project cards: title, context, approach, impact, metrics, stack, GitHub link, optional screenshot |
 | `SKILLS` | Skill groups |
 | `EXPERIENCE` | Work history |
 | `EDUCATION` | Degrees |

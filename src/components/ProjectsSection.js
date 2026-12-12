@@ -5,10 +5,9 @@ import { motion, useInView, useMotionValue, useSpring, useTransform } from 'fram
 import { PROJECTS } from '@/utils/constants';
 import { FaGithub, FaChartLine, FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa';
 import { AnimatedSection, AnimatedItem } from './AnimatedSection';
-import { BarChart, LineChart, ScatterChart } from './MiniChart';
+import Image from 'next/image';
 
-const chartComponents = [BarChart, LineChart, ScatterChart];
-const chartColors = ['#00d4ff', '#7b61ff', '#ff6b9d'];
+const accentColors = ['#00d4ff', '#7b61ff', '#ff6b9d'];
 
 function TiltCard({ children, className = '' }) {
   const ref = useRef(null);
@@ -51,8 +50,7 @@ function TiltCard({ children, className = '' }) {
 function ProjectCard({ project, index }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
-  const Chart = chartComponents[index % chartComponents.length];
-  const accentColor = chartColors[index % chartColors.length];
+  const accentColor = accentColors[index % accentColors.length];
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -111,21 +109,22 @@ function ProjectCard({ project, index }) {
               )}
             </div>
 
-            {/* Two-column layout: Visualization + Details */}
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-8">
-              {/* Visualization */}
-              <div className="lg:col-span-2 flex items-center justify-center">
-                <div className="relative w-full max-w-[300px] aspect-[280/180] rounded-xl overflow-hidden border border-dark-700/30" style={{ background: 'rgba(10, 15, 30, 0.6)' }}>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <Chart color={accentColor} />
-                  </div>
-                  {/* Overlay gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark-900/40 to-transparent pointer-events-none" />
-                </div>
+            {project.image && (
+              <div className="mb-8 rounded-xl overflow-hidden border border-dark-700/30 bg-white">
+                <Image
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  sizes="(max-width: 1152px) 100vw, 1072px"
+                  className="w-full h-auto"
+                />
               </div>
+            )}
 
+            <div className="mb-8">
               {/* Context & Approach */}
-              <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-5 rounded-xl bg-dark-800/30 border border-dark-700/20 hover:border-dark-700/40 transition-colors">
                   <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: `${accentColor}80` }}>
                     Context

@@ -38,6 +38,12 @@ export const PROJECTS = [
     stack: ['Python', 'PostgreSQL', 'FastAPI', 'Streamlit', 'Docker'],
     github: 'https://github.com/JaswanthRamN/supply-chain-digital-twin',
     demo: 'https://jaswanth-supply-chain-twin.streamlit.app',
+    image: {
+      src: '/images/supply-chain-control-tower.png',
+      alt: 'Control Tower dashboard showing network fill rate falling during the disruption and recovering, synthetic data',
+      width: 1620,
+      height: 1065,
+    },
     highlights: ['Scenario analysis', 'Operations KPIs', 'Control tower dashboard'],
   },
   {
