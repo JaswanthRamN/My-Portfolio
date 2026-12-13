@@ -5,6 +5,7 @@ import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { SKILLS } from '@/utils/constants';
 import { AnimatedSection, AnimatedItem } from './AnimatedSection';
+import { skillProjectIds, showProjectsForSkill } from '@/utils/projectFilters';
 
 const categoryConfig = {
   'Data Analysis & Reporting': {
@@ -67,8 +68,22 @@ const categoryConfig = {
 };
 
 function SkillPill({ skill, color, index, isInView }) {
+  const count = skillProjectIds(skill).length;
+  const Tag = count ? motion.button : motion.span;
+  const extra = count
+    ? {
+        type: 'button',
+        onClick: (e) => {
+          e.stopPropagation();
+          showProjectsForSkill(skill);
+        },
+        'aria-label': `${skill}: used in ${count} ${count === 1 ? 'project' : 'projects'}. Show them`,
+        title: `Used in ${count} ${count === 1 ? 'project' : 'projects'} on this site`,
+      }
+    : {};
   return (
-    <motion.span
+    <Tag
+      {...extra}
       initial={{ opacity: 0, scale: 0.8, y: 10 }}
       animate={isInView ? { opacity: 1, scale: 1, y: 0 } : {}}
       transition={{ duration: 0.4, delay: 0.2 + index * 0.05 }}
@@ -77,7 +92,7 @@ function SkillPill({ skill, color, index, isInView }) {
         boxShadow: `0 0 20px ${color}30`,
         borderColor: `${color}50`,
       }}
-      className="inline-flex items-center px-3.5 py-1.5 rounded-full text-sm border transition-all duration-300 cursor-default"
+      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm border transition-all duration-300 ${count ? 'cursor-pointer' : 'cursor-default'}`}
       style={{
         color: tc(color, 0.95),
         background: `${color}08`,
@@ -85,7 +100,16 @@ function SkillPill({ skill, color, index, isInView }) {
       }}
     >
       {skill}
-    </motion.span>
+      {count > 0 && (
+        <span
+          aria-hidden="true"
+          className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 rounded-full text-[11px] font-bold"
+          style={{ background: `${color}22`, color: tc(color) }}
+        >
+          {count}
+        </span>
+      )}
+    </Tag>
   );
 }
 
@@ -161,6 +185,9 @@ export default function SkillsSection() {
             <p className="section-subtitle mx-auto">
               The tools I use day to day, from pulling and cleaning data to modeling it and
               putting it in front of decision makers.
+            </p>
+            <p className="mt-3 text-sm text-gray-500 mx-auto max-w-xl">
+              A number on a skill means it is used in that many projects on this site. Tap it to see them.
             </p>
           </AnimatedItem>
         </AnimatedSection>

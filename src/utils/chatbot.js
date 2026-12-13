@@ -21,6 +21,7 @@ const has = (q, words) =>
 
 const projectLinks = (p) => {
   const l = [{ label: 'GitHub repo', href: p.github }];
+  if (p.caseStudy) l.unshift({ label: 'Case study', href: p.caseStudy });
   if (p.demo) l.unshift({ label: 'Live demo', href: p.demo });
   return l;
 };
@@ -28,7 +29,28 @@ const projectLinks = (p) => {
 const projectAnswer = (p) => ({
   text: `${p.title}: ${p.tagline}.${p.findings ? '\n\nWhat I found (synthetic data):\n• ' + p.findings.join('\n• ') : ''}`,
   links: projectLinks(p),
+  chips: ['Tell me more', 'How was it built?', 'Show me his projects'],
+  ctx: { projectId: p.id },
 });
+
+const projectMore = (p) => ({
+  text: `${p.title}\n\nThe problem: ${p.context}\n\nWhat I built:\n• ${p.impact.join('\n• ')}`,
+  links: projectLinks(p),
+  chips: ['How was it built?', 'Show me his projects'],
+  ctx: { projectId: p.id },
+});
+
+const projectBuilt = (p) => ({
+  text: `${p.title}\n\nHow it was built: ${p.approach}\n\nStack: ${p.stack.join(', ')}.`,
+  links: projectLinks(p),
+  chips: ['Tell me more', 'Show me his projects'],
+  ctx: { projectId: p.id },
+});
+
+const shortName = (p) => p.title.replace(/ (&|and) .*$/, '').replace(/ Analytics.*$/, '');
+
+const projectCards = (list) =>
+  list.map((p) => ({ id: p.id, title: p.title, tagline: p.tagline, metric: Object.entries(p.metrics)[0].reverse().join(' ') }));
 
 const PROJECT_KEYS = [
   { id: 'supply-chain-digital-twin', keys: ['supply chain', 'digital twin', 'twin', 'control tower', 'simulation', 'fill rate'] },
@@ -58,8 +80,10 @@ function findSkill(q) {
   });
 }
 
+export { shortName };
+
 export const SUGGESTIONS = [
-  'What does Jaswanth do?',
+  'Why hire Jaswanth?',
   'Show me his projects',
   'What skills and tools?',
   'Work experience',
@@ -70,10 +94,15 @@ export const GREETING = {
   text: `Hi! I'm an automated assistant for ${PERSONAL_INFO.name}'s portfolio. Ask me about his projects, skills, experience or how to reach him.`,
 };
 
-export function answer(input) {
+export function answer(input, ctx = {}, forceProjectId = null) {
   const raw = input.trim();
   const q = norm(raw);
   if (!q) return null;
+
+  if (forceProjectId) {
+    const fp = PROJECTS.find((p) => p.id === forceProjectId);
+    if (fp) return projectAnswer(fp);
+  }
 
   if (has(q, ['thank', 'thanks'])) return { text: 'You are welcome! Anything else you would like to know?' };
   if (/^(hi|hello|hey|hola|good (morning|afternoon|evening))\b/.test(q) && q.split(' ').length <= 4)
@@ -85,6 +114,38 @@ export function answer(input) {
       text: 'That is not something the portfolio states, so I will not guess. Jaswanth can answer it directly by email.',
       links: [{ label: 'Email Jaswanth', href: mail(raw) }],
     };
+  }
+
+  if (has(q, ['why hire', 'why should', 'why you', 'strength', 'stand out', 'good fit', 'what makes', 'unique', 'special', 'best at'])) {
+    return {
+      text:
+        'The short version:\n' +
+        '• 4+ years of full-time analytics work across sales, operations and supply chain.\n' +
+        '• Connects CRM (Salesforce) and ERP (NetSuite) data, then automates the reporting on top of it.\n' +
+        '• Builds end to end: SQL, Python and dbt pipelines, Power BI and Tableau dashboards, automated data-quality checks.\n' +
+        '• Shows the work: a live supply chain simulation anyone can try, with findings from 30 runs per option.\n' +
+        '• A B.Tech in Automobile Engineering plus an M.S. in Information Systems, which helps in automotive, manufacturing and supply chain analytics.',
+      links: [{ label: 'Try the live demo', href: PROJECTS[0].demo }, { label: 'Case study', href: PROJECTS[0].caseStudy }],
+      chips: ['Show me his projects', 'How can I contact him?'],
+      ctx: { projectId: null },
+    };
+  }
+
+  if (has(q, ['case study', 'case studies', 'deep dive', 'write up', 'writeup'])) {
+    return {
+      text: 'There is a full case study for the Supply Chain Digital Twin: the question, how it works, results for all 7 policies, and what the results do not show.',
+      links: [{ label: 'Read the case study', href: PROJECTS[0].caseStudy }, { label: 'Open the explorer', href: '/#explore' }],
+      chips: ['Tell me about the supply chain project'],
+      ctx: { projectId: PROJECTS[0].id },
+    };
+  }
+
+  // Follow-ups about the project we were just discussing
+  const lastProject = ctx.projectId ? PROJECTS.find((p) => p.id === ctx.projectId) : null;
+  if (lastProject && !findProject(q)) {
+    if (has(q, ['more', 'detail', 'elaborate', 'go on', 'expand', 'problem', 'why']) && q.split(' ').length <= 6) return projectMore(lastProject);
+    if (has(q, ['built', 'build', 'stack', 'technolog', 'how was', 'how did', 'made with']) && !has(q, ['skill'])) return projectBuilt(lastProject);
+    if (has(q, ['found', 'finding', 'result', 'insight', 'learn'])) return projectAnswer(lastProject);
   }
 
   if (has(q, ['contact', 'email', 'reach', 'hire', 'hiring', 'available', 'availability', 'linkedin', 'github', 'talk', 'connect', 'interview'])) {
@@ -108,10 +169,10 @@ export function answer(input) {
   if (has(q, ['project', 'portfolio', 'built', 'work sample', 'github repo', 'demo'])) {
     return {
       text:
-        'Featured projects:\n' +
-        PROJECTS.slice(0, 4).map((p) => `• ${p.title}: ${p.tagline}`).join('\n') +
-        '\n\nThere are also smaller projects (data quality framework, Baltimore crime analysis, F1 lap-time prediction, off-task behavior prediction). Ask about any of them. The project data is synthetic or public, not from his employer.',
+        'Here are the four featured projects. Tap one to see what I found. There are also smaller ones (data quality framework, Baltimore crime analysis, F1 lap-time prediction, off-task behavior prediction). All project data is synthetic or public, not from an employer.',
+      cards: projectCards(PROJECTS.slice(0, 4)),
       links: [{ label: 'Try the live demo', href: PROJECTS[0].demo }, { label: 'All repos', href: PERSONAL_INFO.github + '?tab=repositories' }],
+      ctx: { projectId: null },
     };
   }
 

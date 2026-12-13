@@ -91,6 +91,18 @@ function TimelineItem({ exp, index, isLast }) {
           </div>
         </div>
 
+        {/* Optional metrics (add a `metrics` array to an EXPERIENCE entry to show it) */}
+        {exp.metrics?.length > 0 && (
+          <div className="flex flex-wrap gap-x-8 gap-y-3 mb-6 pb-6 border-b border-dark-700/20">
+            {exp.metrics.map((m) => (
+              <div key={m.label}>
+                <div className="text-xl font-bold gradient-text-static">{m.value}</div>
+                <div className="text-[11px] text-gray-500 uppercase tracking-[0.15em] mt-1 font-medium">{m.label}</div>
+              </div>
+            ))}
+          </div>
+        )}
+
         {/* Responsibilities */}
         <ul className="space-y-3">
           {exp.responsibilities.map((resp, i) => (

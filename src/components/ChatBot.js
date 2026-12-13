@@ -4,12 +4,14 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCommentDots, FaTimes, FaPaperPlane } from 'react-icons/fa';
 import { answer, GREETING, SUGGESTIONS } from '@/utils/chatbot';
+import { CHAT_EVENT } from './Shortcuts';
 
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [messages, setMessages] = useState([{ from: 'bot', ...GREETING }]);
+  const ctxRef = useRef({});
   const endRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -18,19 +20,26 @@ export default function ChatBot() {
   }, [messages, typing, open]);
 
   useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(CHAT_EVENT, onOpen);
+  }, []);
+
+  useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 250);
     const onKey = (e) => e.key === 'Escape' && setOpen(false);
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const send = (text) => {
+  const send = (text, projectId = null) => {
     const q = (text ?? input).trim();
     if (!q || typing) return;
     setMessages((m) => [...m, { from: 'user', text: q }]);
     setInput('');
     setTyping(true);
-    const reply = answer(q);
+    const reply = answer(q, ctxRef.current, projectId);
+    if (reply?.ctx) ctxRef.current = { ...ctxRef.current, ...reply.ctx };
     setTimeout(() => {
       setMessages((m) => [...m, { from: 'bot', ...reply }]);
       setTyping(false);
@@ -75,6 +84,23 @@ export default function ChatBot() {
                     }`}
                   >
                     {m.text}
+                    {m.cards && (
+                      <div className="mt-3 space-y-2">
+                        {m.cards.map((c) => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            disabled={typing}
+                            onClick={() => send(`Tell me about ${c.title}`, c.id)}
+                            className="w-full text-left p-3 rounded-xl border border-dark-700/50 bg-dark-900/60 hover:border-cyan-500/40 transition-colors"
+                          >
+                            <span className="block text-sm font-semibold text-white">{c.title}</span>
+                            <span className="block text-xs text-gray-400 mt-0.5">{c.tagline}</span>
+                            <span className="block text-[11px] text-cyan-400 mt-1.5 uppercase tracking-wider">{c.metric}</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
                     {m.links && (
                       <div className="mt-2.5 flex flex-wrap gap-2">
                         {m.links.map((l) => (
@@ -100,15 +126,19 @@ export default function ChatBot() {
                   </div>
                 </div>
               )}
-              {messages.length === 1 && (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {SUGGESTIONS.map((s) => (
-                    <button key={s} onClick={() => send(s)} className="tag !text-xs cursor-pointer">
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              )}
+              {!typing && (() => {
+                const last = messages[messages.length - 1];
+                const chips = messages.length === 1 ? SUGGESTIONS : last.from === 'bot' ? last.chips : null;
+                return chips?.length ? (
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    {chips.map((c) => (
+                      <button key={c} onClick={() => send(c)} className="tag !text-xs cursor-pointer">
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                ) : null;
+              })()}
               <div ref={endRef} />
             </div>
 

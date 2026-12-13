@@ -1,11 +1,13 @@
 'use client';
 
 import { tc } from '@/utils/themeColor';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { PROJECTS } from '@/utils/constants';
 import { FaGithub, FaChartLine, FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa';
 import { AnimatedSection, AnimatedItem } from './AnimatedSection';
+import { PRESET_FILTERS, FILTER_EVENT } from '@/utils/projectFilters';
 
 const accentColors = ['#14b8a6', '#f59e0b', '#f59e0b'];
 
@@ -93,6 +95,15 @@ function ProjectCard({ project, index }) {
                     <FaExternalLinkAlt className="w-3.5 h-3.5" />
                     Try the live demo
                   </a>
+                )}
+                {project.caseStudy && (
+                  <Link
+                    href={project.caseStudy}
+                    className={`inline-flex items-center gap-2 mt-4 ${project.demo ? 'ml-3' : ''} px-4 py-2 rounded-lg text-sm font-semibold text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/10 transition-colors`}
+                  >
+                    Read the case study
+                    <FaArrowRight className="w-3 h-3" />
+                  </Link>
                 )}
               </div>
               {project.github && (
@@ -222,6 +233,19 @@ function ProjectCard({ project, index }) {
 }
 
 export default function ProjectsSection() {
+  const [filter, setFilter] = useState({ key: 'all', label: 'All', ids: PROJECTS.map((p) => p.id) });
+
+  useEffect(() => {
+    const onFilter = (e) => setFilter(e.detail);
+    window.addEventListener(FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(FILTER_EVENT, onFilter);
+  }, []);
+
+  const visible = PROJECTS.filter((p) => filter.ids.includes(p.id));
+  const featured = visible.filter((p) => PROJECTS.indexOf(p) < 4);
+  const more = visible.filter((p) => PROJECTS.indexOf(p) >= 4);
+  const isSkill = filter.key.startsWith('skill:');
+
   return (
     <section id="projects" className="section-padding relative overflow-hidden">
       {/* Background */}
@@ -231,7 +255,7 @@ export default function ProjectsSection() {
 
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <AnimatedSection className="text-center mb-20">
+        <AnimatedSection className="text-center mb-14">
           <AnimatedItem>
             <span className="section-label">Portfolio</span>
           </AnimatedItem>
@@ -247,18 +271,54 @@ export default function ProjectsSection() {
           </AnimatedItem>
         </AnimatedSection>
 
+        {/* Filters */}
+        <div id="project-filters" className="max-w-6xl mx-auto mb-10 scroll-mt-24">
+          <div role="group" aria-label="Filter projects" className="flex flex-wrap justify-center gap-2">
+            {PRESET_FILTERS.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                aria-pressed={filter.key === f.key}
+                onClick={() => setFilter(f)}
+                className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+                  filter.key === f.key
+                    ? 'border-cyan-500/60 bg-cyan-500/15 text-cyan-300'
+                    : 'border-dark-700/50 text-gray-400 hover:text-white hover:border-cyan-500/30'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+            {isSkill && (
+              <button
+                type="button"
+                aria-pressed="true"
+                onClick={() => setFilter(PRESET_FILTERS[0])}
+                className="px-4 py-2 rounded-full text-sm font-medium border border-cyan-500/60 bg-cyan-500/15 text-cyan-300"
+              >
+                Skill: {filter.label} <span aria-hidden="true">✕</span>
+                <span className="sr-only">(clear)</span>
+              </button>
+            )}
+          </div>
+          <p className="mt-3 text-center text-xs text-gray-500" aria-live="polite">
+            Showing {visible.length} of {PROJECTS.length} projects
+          </p>
+        </div>
+
         {/* Featured projects */}
         <div className="space-y-10 max-w-6xl mx-auto">
-          {PROJECTS.slice(0, 4).map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+          {featured.map((project, index) => (
+            <ProjectCard key={`${filter.key}-${project.id}`} project={project} index={index} />
           ))}
         </div>
 
         {/* More projects */}
+        {more.length > 0 && (
         <div className="max-w-6xl mx-auto mt-20">
           <h3 className="text-2xl font-bold text-white mb-8 text-center">More projects</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {PROJECTS.slice(4).map((project) => (
+            {more.map((project) => (
               <a
                 key={project.id}
                 href={project.github}
@@ -288,6 +348,7 @@ export default function ProjectsSection() {
             ))}
           </div>
         </div>
+        )}
       </div>
     </section>
   );

@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PERSONAL_INFO } from '@/utils/constants';
 import ThemeToggle from '@/components/ThemeToggle';
+import CalmToggle from '@/components/CalmToggle';
 
 const navItems = [
   { label: 'Work', id: 'projects' },
@@ -16,10 +18,17 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
+      if (!isHome) {
+        setActiveSection('');
+        return;
+      }
       const sections = navItems.map(item => document.getElementById(item.id));
       const scrollPos = window.scrollY + 200;
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -29,18 +38,24 @@ export default function Header() {
         }
       }
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isHome]);
 
   const scrollToSection = (sectionId) => {
     setMobileOpen(false);
+    if (!isHome) {
+      router.push(sectionId === 'hero' ? '/' : `/#${sectionId}`);
+      return;
+    }
     const element = document.getElementById(sectionId);
     if (element) {
       const offset = 80;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - offset;
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      const calm = document.documentElement.classList.contains('calm');
+      window.scrollTo({ top: offsetPosition, behavior: calm ? 'auto' : 'smooth' });
     }
   };
 
@@ -60,6 +75,7 @@ export default function Header() {
             <button
               onClick={() => scrollToSection('hero')}
               className="relative group"
+              aria-label="Go to top"
             >
               <span className="text-xl font-bold text-white tracking-tight">
                 {PERSONAL_INFO.name.split(' ')[0]}
@@ -92,6 +108,7 @@ export default function Header() {
                 </button>
               ))}
               <ThemeToggle className="ml-3" />
+              <CalmToggle className="ml-2" />
               <motion.a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 whileHover={{ scale: 1.04 }}
@@ -159,6 +176,7 @@ export default function Header() {
                     <span className="text-sm text-gray-700 font-mono group-hover:text-cyan-600 transition-colors">0{i + 1}</span>
                   </motion.button>
                 ))}
+                <CalmToggle label className="mt-6 self-start" />
                 <motion.a
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}

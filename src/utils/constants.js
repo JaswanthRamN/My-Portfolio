@@ -8,6 +8,11 @@ export const PERSONAL_INFO = {
   github: 'https://github.com/JaswanthRamN',
 };
 
+export const SITE_URL = 'https://jaswanth-ram-nagabhyrava.vercel.app';
+
+// Availability badge in the hero (set open: false to hide it)
+export const AVAILABILITY = { open: true, text: 'Open to Data Analyst roles' };
+
 // Hero Section
 export const HERO = {
   headline: 'Turning data into decisions that drive business outcomes',
@@ -38,6 +43,7 @@ export const PROJECTS = [
     stack: ['Python', 'PostgreSQL', 'FastAPI', 'Streamlit', 'Docker'],
     github: 'https://github.com/JaswanthRamN/Supply-Chain-Digital-Twin',
     demo: 'https://jaswanth-supply-chain-twin.streamlit.app',
+    caseStudy: '/case-studies/supply-chain-digital-twin',
     highlights: ['Scenario analysis', 'Operations KPIs', 'Control tower dashboard'],
   },
   {
@@ -212,6 +218,11 @@ export const EXPERIENCE = [
     organization: 'Rishi Inc',
     location: 'Baltimore, MD',
     period: 'Mar 2024 – Present',
+    metrics: [
+      { value: '45%', label: 'less manual reporting time' },
+      { value: '500K+', label: 'records processed monthly' },
+      { value: '6+', label: 'production dashboards deployed' },
+    ],
     responsibilities: [
       'Build SQL, Python and dbt pipelines that bring Salesforce CRM and NetSuite ERP data together into one reporting layer',
       'Build and maintain Power BI and Tableau dashboards used by stakeholders, from requirements and data validation through scheduled refresh',

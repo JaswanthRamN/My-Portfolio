@@ -1,6 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import ShareDialog from './ShareDialog';
+import { HELP_EVENT } from './Shortcuts';
 import { PERSONAL_INFO } from '@/utils/constants';
 import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 
@@ -33,13 +36,13 @@ export default function Footer() {
               { label: 'Skills', id: 'skills' },
               { label: 'Contact', id: 'contact' },
             ].map((item) => (
-              <a
+              <Link
                 key={item.id}
-                href={`#${item.id}`}
+                href={`/#${item.id}`}
                 className="text-gray-500 hover:text-cyan-400 transition-colors duration-300 font-medium"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
 
@@ -63,6 +66,17 @@ export default function Footer() {
               </motion.a>
             ))}
           </div>
+        </div>
+
+        <div className="mt-8 flex justify-center items-center gap-6">
+          <ShareDialog />
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(HELP_EVENT))}
+            className="hidden sm:inline text-sm font-medium text-gray-500 hover:text-cyan-400 transition-colors"
+          >
+            Keyboard shortcuts
+          </button>
         </div>
 
         {/* Bottom accent */}

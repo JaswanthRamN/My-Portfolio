@@ -382,3 +382,12 @@ html.light .section-label { color: rgb(15, 118, 110); }
 html.light .text-sky-400, html.light .text-sky-300 { color: rgb(3 105 161); }
 html.light .gradient-text { background-image: linear-gradient(135deg, #0f766e, #0369a1, #0284c7, #0f766e); background-size: 300% 300%; }
 html.light .gradient-text-static { background-image: linear-gradient(135deg, #0f766e, #0369a1); }
+
+/* ===== Calm mode: no ambient motion, no canvas ===== */
+html.calm canvas { display: none; }
+html.calm *, html.calm *::before, html.calm *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+html.calm .animate-ping, html.calm .animate-pulse { animation: none !important; }

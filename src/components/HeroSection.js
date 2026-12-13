@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { HERO, PERSONAL_INFO } from '@/utils/constants';
+import { HERO, PERSONAL_INFO, AVAILABILITY } from '@/utils/constants';
+import { usePrefs } from './Providers';
 import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 import DataFlowCanvas from './DataFlowCanvas';
 
@@ -95,6 +96,7 @@ function FloatingOrb({ className, delay = 0 }) {
 }
 
 export default function HeroSection() {
+  const { calm } = usePrefs();
   const sectionRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -123,12 +125,13 @@ export default function HeroSection() {
       <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at center, transparent 0%, rgb(var(--dark-950) / 0.4) 70%, rgb(var(--dark-950) / 0.8) 100%)' }} />
 
       {/* Data Flow Canvas */}
-      <DataFlowCanvas />
+      {!calm && <DataFlowCanvas />}
 
       {/* Content */}
       <motion.div style={{ y: parallaxY, opacity }} className="container-custom relative z-10 pt-32 pb-20 md:pt-40 md:pb-24">
         <div className="max-w-5xl mx-auto text-center">
-          {/* Role Badge */}
+          {/* Availability badge */}
+          {AVAILABILITY.open && (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -140,8 +143,9 @@ export default function HeroSection() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
             </span>
-            <span className="text-sm font-medium text-cyan-300 tracking-wide">Available for opportunities</span>
+            <span className="text-sm font-medium text-cyan-300 tracking-wide">{AVAILABILITY.text}</span>
           </motion.div>
+          )}
 
           {/* Name */}
           <motion.p
