@@ -36,7 +36,7 @@ export const PROJECTS = [
     findings: ['Orders filled on time fell from 99% to 85% (average of 30 runs) when a key supplier shut down during a demand spike','Total cost nearly tripled ($34K → $94K), driven almost entirely by shortage cost','Fill rate returned to the baseline in a median of 10 days (29 of 30 runs recovered)','Across 30 simulated runs, extra safety stock plus a backup supplier lifted disrupted fill rate from 85% to 92%'],
     metrics: { 'fill rate': '99% → 85%', 'total cost': '≈ 3×' },
     stack: ['Python', 'PostgreSQL', 'FastAPI', 'Streamlit', 'Docker'],
-    github: 'https://github.com/JaswanthRamN/supply-chain-digital-twin',
+    github: 'https://github.com/JaswanthRamN/Supply-Chain-Digital-Twin',
     demo: 'https://jaswanth-supply-chain-twin.streamlit.app',
     highlights: ['Scenario analysis', 'Operations KPIs', 'Control tower dashboard'],
   },
