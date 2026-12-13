@@ -37,8 +37,6 @@ export const PROJECTS = [
     metrics: { 'fill rate': '99% → 85%', 'total cost': '≈ 3×' },
     stack: ['Python', 'PostgreSQL', 'FastAPI', 'Streamlit', 'Docker'],
     github: 'https://github.com/JaswanthRamN/supply-chain-digital-twin',
-    image: '/images/supply-chain.gif',
-    imageAlt: 'Animated chart: share of orders filled on time over 60 days, dropping to a low of 44% during a supplier shutdown and demand spike, then recovering',
     demo: 'https://jaswanth-supply-chain-twin.streamlit.app',
     highlights: ['Scenario analysis', 'Operations KPIs', 'Control tower dashboard'],
   },
@@ -57,8 +55,6 @@ export const PROJECTS = [
     metrics: { 'aged 90+ days': '62%', 'repairs on time': '42%' },
     stack: ['Python', 'PostgreSQL', 'Airflow', 'FastAPI', 'Power BI', 'DAX'],
     github: 'https://github.com/JaswanthRamN/Automotive-Sales-and-Service-Operations-Analytics-Platform',
-    image: '/images/automotive.webp',
-    imageAlt: 'Four charts from the synthetic dealership data: revenue by body type, gross profit by dealership, inventory aging, and service revenue by payer',
     highlights: ['Dimensional modeling', 'ETL orchestration', 'BI reporting'],
   },
   {
@@ -76,8 +72,6 @@ export const PROJECTS = [
     metrics: { 'response SLA met': '80%', 'resolution SLA met': '54%' },
     stack: ['SQL', 'Python', 'PostgreSQL', 'Airflow', 'FastAPI', 'Power BI'],
     github: 'https://github.com/JaswanthRamN/Customer-Support-Performance-and-SLA-Compliance-Analytics-System',
-    image: '/images/support.webp',
-    imageAlt: 'Chart of response and resolution SLA compliance for the synthetic support tickets',
     highlights: ['Metric governance', 'SLA analytics', 'Reconciliation'],
   },
   {

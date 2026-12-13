@@ -108,9 +108,8 @@ function ProjectCard({ project, index }) {
               )}
             </div>
 
-            {/* Key findings + preview image */}
-            <div className={`mb-8 grid grid-cols-1 gap-5 ${project.image ? 'lg:grid-cols-5' : ''}`}>
-              <div className={project.image ? 'lg:col-span-3' : ''}>
+            {/* Key findings */}
+            <div className="mb-8">
             {project.findings && (
               <div className="p-5 rounded-xl border border-cyan-500/20" style={{ background: 'rgba(0, 212, 255, 0.04)' }}>
                 <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300/80 mb-4">
@@ -127,19 +126,6 @@ function ProjectCard({ project, index }) {
                 </ul>
               </div>
             )}
-              </div>
-              {project.image && (
-                <a
-                  href={project.image}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="lg:col-span-2 flex items-center rounded-xl overflow-hidden border border-dark-700/30 bg-dark-900/40 hover:border-cyan-500/30 transition-colors"
-                  aria-label={`Open larger image: ${project.title}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={project.image} alt={project.imageAlt} loading="lazy" className="w-full h-auto" />
-                </a>
-              )}
             </div>
 
             {/* Details (collapsed by default; content stays in the page HTML) */}
