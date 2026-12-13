@@ -247,12 +247,12 @@ export default function HeroSection() {
               </svg>
             </motion.a>
             <motion.a
-              href="#contact"
+              href={`mailto:${PERSONAL_INFO.email}`}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.98 }}
               className="btn-secondary"
             >
-              Get in Touch
+              Email Me
             </motion.a>
           </motion.div>
 
