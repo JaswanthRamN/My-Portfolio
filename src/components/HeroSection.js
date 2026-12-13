@@ -80,7 +80,7 @@ function WordReveal({ text, delay = 0, className = '' }) {
 function FloatingOrb({ className, delay = 0 }) {
   return (
     <motion.div
-      className={`absolute rounded-full blur-[120px] pointer-events-none ${className}`}
+      className={`absolute rounded-full pointer-events-none ${className}`}
       animate={{
         x: [0, 80, -40, 60, 0],
         y: [0, -60, 40, -80, 0],
@@ -112,10 +112,10 @@ export default function HeroSection() {
 
       {/* Aurora gradient background */}
       <div className="absolute inset-0 overflow-hidden">
-        <FloatingOrb className="top-[-20%] left-[-10%] w-[700px] h-[700px] bg-cyan-500/[0.07]" delay={0} />
-        <FloatingOrb className="bottom-[-15%] right-[-10%] w-[600px] h-[600px] bg-sky-500/[0.06]" delay={2} />
-        <FloatingOrb className="top-[40%] right-[20%] w-[400px] h-[400px] bg-amber-500/[0.04]" delay={4} />
-        <FloatingOrb className="bottom-[30%] left-[10%] w-[350px] h-[350px] bg-green-500/[0.03]" delay={6} />
+        <FloatingOrb className="top-[-20%] left-[-10%] w-[700px] h-[700px] orb orb-cyan [--a:0.119]" delay={0} />
+        <FloatingOrb className="bottom-[-15%] right-[-10%] w-[600px] h-[600px] orb orb-sky [--a:0.102]" delay={2} />
+        <FloatingOrb className="top-[40%] right-[20%] w-[400px] h-[400px] orb orb-amber [--a:0.068]" delay={4} />
+        <FloatingOrb className="bottom-[30%] left-[10%] w-[350px] h-[350px] orb orb-green [--a:0.051]" delay={6} />
       </div>
 
       {/* Grid background */}

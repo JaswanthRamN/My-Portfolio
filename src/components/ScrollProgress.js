@@ -1,24 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 
 export default function ScrollProgress() {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const scaleX = useSpring(0, { stiffness: 100, damping: 30, restDelta: 0.001 });
-
-  useEffect(() => {
-    const updateProgress = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-      setScrollProgress(progress);
-      scaleX.set(progress);
-    };
-
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    return () => window.removeEventListener('scroll', updateProgress);
-  }, [scaleX]);
+  // Driven by motion values, so scrolling does not re-render React.
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
   return (
     <motion.div

@@ -168,7 +168,7 @@ export default function SkillsSection() {
       {/* Background */}
       <div className="absolute inset-0 bg-dark-950/50" />
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-sky-500/20 to-transparent" />
-      <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-sky-500/[0.03] blur-[150px]" />
+      <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full orb orb-sky [--a:0.051]" />
 
       <div className="container-custom relative z-10">
         {/* Section Header */}

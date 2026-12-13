@@ -414,3 +414,10 @@ html.calm .animate-ping, html.calm .animate-pulse { animation: none !important; 
 @media print {
   main *::before, main *::after { display: none !important; }
 }
+
+/* Soft background glows as gradients (a CSS blur filter on big layers makes scrolling slow) */
+.orb { background: radial-gradient(closest-side, rgb(var(--orb-rgb) / var(--a, 0.05)), transparent); }
+.orb-cyan { --orb-rgb: var(--cyan-500); }
+.orb-sky { --orb-rgb: var(--c-sky); }
+.orb-amber { --orb-rgb: 245 158 11; }
+.orb-green { --orb-rgb: 34 197 94; }

@@ -250,8 +250,8 @@ export default function ProjectsSection() {
     <section id="projects" className="section-padding relative overflow-hidden">
       {/* Background */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
-      <div className="absolute top-[30%] right-[-10%] w-[500px] h-[500px] rounded-full bg-sky-500/[0.03] blur-[120px]" />
-      <div className="absolute bottom-[20%] left-[-10%] w-[400px] h-[400px] rounded-full bg-cyan-500/[0.03] blur-[100px]" />
+      <div className="absolute top-[30%] right-[-10%] w-[500px] h-[500px] rounded-full orb orb-sky [--a:0.051]" />
+      <div className="absolute bottom-[20%] left-[-10%] w-[400px] h-[400px] rounded-full orb orb-cyan [--a:0.051]" />
 
       <div className="container-custom relative z-10">
         {/* Section Header */}

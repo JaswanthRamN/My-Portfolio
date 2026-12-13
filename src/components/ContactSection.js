@@ -132,7 +132,7 @@ export default function ContactSection() {
       {/* Aurora background */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
-          className="absolute top-[20%] left-[10%] w-[600px] h-[600px] rounded-full bg-cyan-500/[0.04] blur-[150px]"
+          className="absolute top-[20%] left-[10%] w-[600px] h-[600px] rounded-full orb orb-cyan [--a:0.068]"
           animate={{
             x: [0, 60, -30, 0],
             y: [0, -40, 30, 0],
@@ -141,7 +141,7 @@ export default function ContactSection() {
           transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] rounded-full bg-sky-500/[0.04] blur-[130px]"
+          className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] rounded-full orb orb-sky [--a:0.068]"
           animate={{
             x: [0, -50, 40, 0],
             y: [0, 30, -50, 0],
@@ -150,7 +150,7 @@ export default function ContactSection() {
           transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute top-[50%] left-[50%] w-[400px] h-[400px] rounded-full bg-amber-500/[0.02] blur-[120px]"
+          className="absolute top-[50%] left-[50%] w-[400px] h-[400px] rounded-full orb orb-amber [--a:0.034]"
           animate={{
             x: [0, 40, -40, 0],
             y: [0, -30, 20, 0],

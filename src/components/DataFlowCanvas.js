@@ -203,7 +203,12 @@ export default function DataFlowCanvas() {
 
     const startTime = performance.now();
 
+    let visible = true;
     const animate = (time) => {
+      if (!visible) {
+        animationId = 0;
+        return;
+      }
       const elapsed = time - startTime;
       ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
 
@@ -249,12 +254,20 @@ export default function DataFlowCanvas() {
     init();
     animationId = requestAnimationFrame(animate);
 
+    // Stop drawing while the hero is off screen (and resume when it returns).
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !animationId) animationId = requestAnimationFrame(animate);
+    });
+    io.observe(canvas);
+
     const handleResize = () => { resize(); init(); };
     window.addEventListener('resize', handleResize);
     canvas.addEventListener('mousemove', handleMouseMove);
     canvas.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
+      io.disconnect();
       cancelAnimationFrame(animationId);
       window.removeEventListener('resize', handleResize);
       canvas.removeEventListener('mousemove', handleMouseMove);
