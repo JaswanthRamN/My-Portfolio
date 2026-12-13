@@ -28,7 +28,7 @@ export default function DataFlowCanvas() {
     class DataStream {
       constructor(index, w, h) {
         this.index = index;
-        this.color = index % 3 === 0 ? [0, 212, 255] : index % 3 === 1 ? [123, 97, 255] : [0, 255, 136];
+        this.color = index % 3 === 0 ? [20, 184, 166] : index % 3 === 1 ? [245, 158, 11] : [20, 184, 166];
         const yBase = (h / (STREAM_COUNT + 1)) * (index + 1);
         const variation = h * 0.2;
         this.points = {
@@ -126,10 +126,10 @@ export default function DataFlowCanvas() {
         this.speed = 0.002 + Math.random() * 0.004;
         this.amplitude = 25 + Math.random() * 40;
         this.color = [
-          [0, 212, 255],
-          [123, 97, 255],
-          [0, 255, 136],
-          [255, 107, 157],
+          [20, 184, 166],
+          [245, 158, 11],
+          [20, 184, 166],
+          [245, 158, 11],
         ][Math.floor(Math.random() * 4)];
         this.pulsePhase = Math.random() * Math.PI * 2;
         this.ringSize = 0;
@@ -224,7 +224,7 @@ export default function DataFlowCanvas() {
             ctx.beginPath();
             ctx.moveTo(nodes[i].x, nodes[i].y);
             ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.strokeStyle = `rgba(0, 212, 255, ${alpha})`;
+            ctx.strokeStyle = `rgba(20, 184, 166, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

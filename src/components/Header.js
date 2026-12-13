@@ -84,7 +84,7 @@ export default function Header() {
                     <motion.span
                       layoutId="activeNav"
                       className="absolute inset-0 rounded-lg"
-                      style={{ background: 'rgba(0, 212, 255, 0.06)', border: '1px solid rgba(0, 212, 255, 0.12)' }}
+                      style={{ background: 'rgba(20, 184, 166, 0.06)', border: '1px solid rgba(20, 184, 166, 0.12)' }}
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}

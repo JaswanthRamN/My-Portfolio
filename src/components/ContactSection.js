@@ -10,7 +10,7 @@ const contactItems = [
   {
     icon: FaEnvelope,
     label: 'Email',
-    color: '#00d4ff',
+    color: '#14b8a6',
     isLink: true,
     getHref: (info) => `mailto:${info.email}`,
     getValue: (info) => info.email,
@@ -18,14 +18,14 @@ const contactItems = [
   {
     icon: FaMapMarkerAlt,
     label: 'Location',
-    color: '#00ff88',
+    color: '#14b8a6',
     isLink: false,
     getValue: (info) => info.location,
   },
   {
     icon: FaLinkedin,
     label: 'LinkedIn',
-    color: '#ff6b9d',
+    color: '#f59e0b',
     isLink: true,
     getHref: (info) => info.linkedin,
     getValue: () => 'linkedin.com/in/jaswanth-ram-nagabhyrava-0740151b3',
@@ -165,7 +165,7 @@ export default function ContactSection() {
           >
             <motion.a
               href={`mailto:${PERSONAL_INFO.email}`}
-              whileHover={{ scale: 1.04, boxShadow: '0 0 50px rgba(0, 212, 255, 0.35)' }}
+              whileHover={{ scale: 1.04, boxShadow: '0 0 50px rgba(20, 184, 166, 0.35)' }}
               whileTap={{ scale: 0.98 }}
               className="btn-primary text-lg px-10 py-4 group"
             >

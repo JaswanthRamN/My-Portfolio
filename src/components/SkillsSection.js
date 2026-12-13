@@ -7,7 +7,7 @@ import { AnimatedSection, AnimatedItem } from './AnimatedSection';
 
 const categoryConfig = {
   'Data Analysis & Reporting': {
-    color: '#00d4ff',
+    color: '#14b8a6',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M3 3v18h18" strokeLinecap="round" strokeLinejoin="round" />
@@ -16,7 +16,7 @@ const categoryConfig = {
     ),
   },
   'Data Engineering': {
-    color: '#7b61ff',
+    color: '#f59e0b',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M12 2L2 7l10 5 10-5-10-5z" strokeLinecap="round" strokeLinejoin="round" />
@@ -26,7 +26,7 @@ const categoryConfig = {
     ),
   },
   'Databases & Platforms': {
-    color: '#00ff88',
+    color: '#14b8a6',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <ellipse cx="12" cy="5" rx="9" ry="3" />
@@ -45,7 +45,7 @@ const categoryConfig = {
     ),
   },
   'Statistical Methods': {
-    color: '#ff6b9d',
+    color: '#f59e0b',
     icon: (
       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M18 20V10" strokeLinecap="round" strokeLinejoin="round" />

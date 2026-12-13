@@ -11,7 +11,7 @@
   html {
     @apply scroll-smooth;
     scrollbar-width: thin;
-    scrollbar-color: rgba(0, 212, 255, 0.2) rgba(10, 15, 30, 0.3);
+    scrollbar-color: rgba(20, 184, 166, 0.2) rgba(11, 18, 32, 0.3);
   }
 
   body {
@@ -23,14 +23,14 @@
     width: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: rgba(10, 15, 30, 0.3);
+    background: rgba(11, 18, 32, 0.3);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(0, 212, 255, 0.2);
+    background: rgba(20, 184, 166, 0.2);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(0, 212, 255, 0.4);
+    background: rgba(20, 184, 166, 0.4);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -38,7 +38,7 @@
   }
 
   ::selection {
-    background: rgba(0, 212, 255, 0.2);
+    background: rgba(20, 184, 166, 0.2);
     color: white;
   }
 }
@@ -62,7 +62,7 @@
   .glass-card::before {
     content: '';
     @apply absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-700;
-    background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 212, 255, 0.04), transparent 40%);
+    background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(20, 184, 166, 0.04), transparent 40%);
     pointer-events: none;
   }
 
@@ -72,7 +72,7 @@
 
   .glass-card:hover {
     @apply border-cyan-500/20;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(0, 212, 255, 0.05);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(20, 184, 166, 0.05);
     transform: translateY(-2px);
   }
 
@@ -84,7 +84,7 @@
   .stat-card::after {
     content: '';
     @apply absolute bottom-0 left-[20%] right-[20%] h-[1px];
-    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.15), transparent);
+    background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.15), transparent);
     opacity: 0;
     transition: opacity 0.5s;
   }
@@ -101,7 +101,7 @@
 
   .project-card:hover {
     @apply border-dark-700/50;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px var(--accent, rgba(0, 212, 255, 0.08));
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px var(--accent, rgba(20, 184, 166, 0.08));
   }
 
   /* ===== Skill Category Card ===== */
@@ -110,7 +110,7 @@
   }
 
   .skill-category-card.active {
-    box-shadow: 0 0 30px color-mix(in srgb, var(--cat-color, #00d4ff), transparent 85%);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--cat-color, #14b8a6), transparent 85%);
   }
 
   /* ===== Experience Card ===== */
@@ -121,7 +121,7 @@
 
   .experience-card:hover {
     @apply border-cyan-500/15;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2), 0 0 15px rgba(0, 212, 255, 0.04);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2), 0 0 15px rgba(20, 184, 166, 0.04);
     transform: translateY(-1px);
   }
 
@@ -138,69 +138,69 @@
   /* ===== Buttons ===== */
   .btn-primary {
     @apply relative inline-flex items-center gap-2.5 px-7 py-3.5 font-semibold text-dark-950 rounded-xl overflow-hidden transition-all duration-300;
-    background: linear-gradient(135deg, #00d4ff, #7b61ff);
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.25), 0 0 60px rgba(0, 212, 255, 0.08);
+    background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.25), 0 0 60px rgba(20, 184, 166, 0.08);
   }
 
   .btn-primary:hover {
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4), 0 0 80px rgba(0, 212, 255, 0.15);
+    box-shadow: 0 0 30px rgba(20, 184, 166, 0.4), 0 0 80px rgba(20, 184, 166, 0.15);
     transform: translateY(-2px);
   }
 
   .btn-secondary {
     @apply relative inline-flex items-center gap-2.5 px-7 py-3.5 font-semibold text-cyan-400 rounded-xl border border-cyan-500/30 transition-all duration-300;
-    background: rgba(0, 212, 255, 0.04);
+    background: rgba(20, 184, 166, 0.04);
   }
 
   .btn-secondary:hover {
     @apply border-cyan-400/50;
-    background: rgba(0, 212, 255, 0.08);
-    box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+    background: rgba(20, 184, 166, 0.08);
+    box-shadow: 0 0 30px rgba(20, 184, 166, 0.1);
     transform: translateY(-2px);
   }
 
   /* ===== Social Icon Button ===== */
   .social-icon-btn {
     @apply w-12 h-12 flex items-center justify-center rounded-xl border border-dark-700/40 text-gray-500 transition-all duration-300;
-    background: rgba(10, 15, 30, 0.4);
+    background: rgba(11, 18, 32, 0.4);
   }
 
   .social-icon-btn:hover {
     @apply text-cyan-400 border-cyan-500/25;
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
-    background: rgba(0, 212, 255, 0.05);
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.1);
+    background: rgba(20, 184, 166, 0.05);
   }
 
   /* ===== Tags ===== */
   .tag {
     @apply inline-block px-3 py-1 text-xs font-medium rounded-full border transition-all duration-300;
-    color: rgba(0, 212, 255, 0.75);
-    background: rgba(0, 212, 255, 0.06);
-    border-color: rgba(0, 212, 255, 0.12);
+    color: rgba(20, 184, 166, 0.75);
+    background: rgba(20, 184, 166, 0.06);
+    border-color: rgba(20, 184, 166, 0.12);
   }
 
   .tag:hover {
-    background: rgba(0, 212, 255, 0.12);
-    border-color: rgba(0, 212, 255, 0.25);
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.08);
+    background: rgba(20, 184, 166, 0.12);
+    border-color: rgba(20, 184, 166, 0.25);
+    box-shadow: 0 0 15px rgba(20, 184, 166, 0.08);
   }
 
   /* ===== Section Headers ===== */
   .section-label {
     @apply inline-flex items-center gap-2 text-caption uppercase tracking-widest font-semibold mb-6;
-    color: rgba(0, 212, 255, 0.6);
+    color: rgba(20, 184, 166, 0.6);
   }
 
   .section-label::before {
     content: '';
     @apply w-8 h-[1px];
-    background: linear-gradient(90deg, #00d4ff60, transparent);
+    background: linear-gradient(90deg, #14b8a660, transparent);
   }
 
   .section-label::after {
     content: '';
     @apply w-8 h-[1px];
-    background: linear-gradient(270deg, #00d4ff60, transparent);
+    background: linear-gradient(270deg, #14b8a660, transparent);
   }
 
   .section-title {
@@ -220,24 +220,24 @@
 
   /* ===== Text Effects ===== */
   .text-glow {
-    text-shadow: 0 0 30px rgba(0, 212, 255, 0.25);
+    text-shadow: 0 0 30px rgba(20, 184, 166, 0.25);
   }
 
   .gradient-text {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #00d4ff, #7b61ff, #ff6b9d, #00d4ff);
+    background-image: linear-gradient(135deg, #14b8a6, #0ea5e9, #38bdf8, #14b8a6);
     background-size: 300% 300%;
     animation: gradientShift 6s ease infinite;
   }
 
   .gradient-text-static {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #00d4ff, #7b61ff);
+    background-image: linear-gradient(135deg, #14b8a6, #0ea5e9);
   }
 
   .glow-divider {
     @apply h-[1px] w-full;
-    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), rgba(123, 97, 255, 0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(20, 184, 166, 0.2), rgba(14, 165, 233, 0.2), transparent);
   }
 }
 
@@ -261,8 +261,8 @@
 .grid-bg {
   background-size: 60px 60px;
   background-image:
-    linear-gradient(to right, rgba(0, 212, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 212, 255, 0.02) 1px, transparent 1px);
+    linear-gradient(to right, rgba(20, 184, 166, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 184, 166, 0.02) 1px, transparent 1px);
 }
 
 /* ===== Keyframes ===== */

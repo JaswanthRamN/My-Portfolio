@@ -65,13 +65,13 @@ export default function ParticleNetwork() {
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 212, 255, ${this.alpha})`;
+        ctx.fillStyle = `rgba(20, 184, 166, ${this.alpha})`;
         ctx.fill();
 
         // Glow effect
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius * 3, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 212, 255, ${this.alpha * 0.15})`;
+        ctx.fillStyle = `rgba(20, 184, 166, ${this.alpha * 0.15})`;
         ctx.fill();
       }
     }
@@ -95,7 +95,7 @@ export default function ParticleNetwork() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(0, 212, 255, ${alpha})`;
+            ctx.strokeStyle = `rgba(20, 184, 166, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -114,7 +114,7 @@ export default function ParticleNetwork() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(123, 97, 255, ${alpha})`;
+            ctx.strokeStyle = `rgba(245, 158, 11, ${alpha})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }

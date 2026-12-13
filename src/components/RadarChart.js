@@ -12,11 +12,11 @@ const CATEGORIES = [
 ];
 
 const COLORS = {
-  primary: '#00d4ff',
-  secondary: '#7b61ff',
-  accent: '#00ff88',
+  primary: '#14b8a6',
+  secondary: '#f59e0b',
+  accent: '#14b8a6',
   grid: 'rgba(255, 255, 255, 0.06)',
-  gridHighlight: 'rgba(0, 212, 255, 0.12)',
+  gridHighlight: 'rgba(20, 184, 166, 0.12)',
   text: 'rgba(255, 255, 255, 0.6)',
   textActive: 'rgba(255, 255, 255, 0.9)',
 };
@@ -158,7 +158,7 @@ export default function RadarChart({ size = 380 }) {
             y1={center}
             x2={line.x2}
             y2={line.y2}
-            stroke={hoveredIndex === i ? 'rgba(0, 212, 255, 0.4)' : COLORS.grid}
+            stroke={hoveredIndex === i ? 'rgba(20, 184, 166, 0.4)' : COLORS.grid}
             strokeWidth={hoveredIndex === i ? 1.5 : 0.5}
             className="transition-all duration-300"
           />
@@ -200,7 +200,7 @@ export default function RadarChart({ size = 380 }) {
               cx={point.x}
               cy={point.y}
               r={hoveredIndex === i ? 12 : 8}
-              fill={`rgba(0, 212, 255, ${hoveredIndex === i ? 0.15 : 0.08})`}
+              fill={`rgba(20, 184, 166, ${hoveredIndex === i ? 0.15 : 0.08})`}
               className="transition-all duration-300"
             />
             {/* Dot */}

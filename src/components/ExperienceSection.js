@@ -26,7 +26,7 @@ function TimelineItem({ exp, index, isLast }) {
           transition={{ duration: 1.2, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
           className="absolute left-[18px] md:left-[22px] top-12 w-[1px]"
           style={{
-            background: 'linear-gradient(to bottom, rgba(0, 212, 255, 0.4), rgba(123, 97, 255, 0.15), transparent)',
+            background: 'linear-gradient(to bottom, rgba(20, 184, 166, 0.4), rgba(14, 165, 233, 0.15), transparent)',
           }}
         />
       )}
@@ -45,13 +45,13 @@ function TimelineItem({ exp, index, isLast }) {
               className="absolute inset-[-6px] rounded-full"
               animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0, 0.3] }}
               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-              style={{ border: '1px solid rgba(0, 212, 255, 0.3)' }}
+              style={{ border: '1px solid rgba(20, 184, 166, 0.3)' }}
             />
           )}
           <div className="w-[38px] h-[38px] md:w-[46px] md:h-[46px] rounded-full flex items-center justify-center relative">
             <div className="absolute inset-0 rounded-full bg-dark-900 border border-cyan-500/30" />
             <div className="absolute inset-0 rounded-full" style={{
-              boxShadow: index === 0 ? '0 0 20px rgba(0, 212, 255, 0.25)' : '0 0 10px rgba(0, 212, 255, 0.1)',
+              boxShadow: index === 0 ? '0 0 20px rgba(20, 184, 166, 0.25)' : '0 0 10px rgba(20, 184, 166, 0.1)',
             }} />
             <FaBriefcase className="w-3.5 h-3.5 text-cyan-400 relative z-10" />
           </div>
@@ -74,9 +74,9 @@ function TimelineItem({ exp, index, isLast }) {
             <span
               className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold border"
               style={{
-                color: index === 0 ? 'rgba(0, 255, 136, 0.9)' : 'rgba(156, 163, 175, 0.7)',
-                background: index === 0 ? 'rgba(0, 255, 136, 0.08)' : 'rgba(156, 163, 175, 0.05)',
-                borderColor: index === 0 ? 'rgba(0, 255, 136, 0.2)' : 'rgba(156, 163, 175, 0.1)',
+                color: index === 0 ? 'rgba(20, 184, 166, 0.9)' : 'rgba(156, 163, 175, 0.7)',
+                background: index === 0 ? 'rgba(20, 184, 166, 0.08)' : 'rgba(156, 163, 175, 0.05)',
+                borderColor: index === 0 ? 'rgba(20, 184, 166, 0.2)' : 'rgba(156, 163, 175, 0.1)',
               }}
             >
               {index === 0 && (
@@ -129,8 +129,8 @@ function EducationCard({ edu, index }) {
           <div
             className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:shadow-glow-sm"
             style={{
-              background: 'rgba(123, 97, 255, 0.08)',
-              border: '1px solid rgba(123, 97, 255, 0.15)',
+              background: 'rgba(245, 158, 11, 0.08)',
+              border: '1px solid rgba(245, 158, 11, 0.15)',
             }}
           >
             <FaGraduationCap className="w-5 h-5 text-purple-400" />
@@ -187,7 +187,7 @@ export default function ExperienceSection() {
             >
               <div
                 className="w-9 h-9 rounded-lg flex items-center justify-center"
-                style={{ background: 'rgba(0, 212, 255, 0.08)', border: '1px solid rgba(0, 212, 255, 0.15)' }}
+                style={{ background: 'rgba(20, 184, 166, 0.08)', border: '1px solid rgba(20, 184, 166, 0.15)' }}
               >
                 <FaBriefcase className="text-cyan-400 text-sm" />
               </div>
@@ -217,7 +217,7 @@ export default function ExperienceSection() {
             >
               <div
                 className="w-9 h-9 rounded-lg flex items-center justify-center"
-                style={{ background: 'rgba(123, 97, 255, 0.08)', border: '1px solid rgba(123, 97, 255, 0.15)' }}
+                style={{ background: 'rgba(245, 158, 11, 0.08)', border: '1px solid rgba(245, 158, 11, 0.15)' }}
               >
                 <FaGraduationCap className="text-purple-400 text-sm" />
               </div>

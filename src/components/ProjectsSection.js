@@ -6,7 +6,7 @@ import { PROJECTS } from '@/utils/constants';
 import { FaGithub, FaChartLine, FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa';
 import { AnimatedSection, AnimatedItem } from './AnimatedSection';
 
-const accentColors = ['#00d4ff', '#7b61ff', '#ff6b9d'];
+const accentColors = ['#14b8a6', '#f59e0b', '#f59e0b'];
 
 function TiltCard({ children, className = '' }) {
   const ref = useRef(null);
@@ -111,7 +111,7 @@ function ProjectCard({ project, index }) {
             {/* Key findings */}
             <div className="mb-8">
             {project.findings && (
-              <div className="p-5 rounded-xl border border-cyan-500/20" style={{ background: 'rgba(0, 212, 255, 0.04)' }}>
+              <div className="p-5 rounded-xl border border-cyan-500/20" style={{ background: 'rgba(20, 184, 166, 0.04)' }}>
                 <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300/80 mb-4">
                   What I found
                   <span className="normal-case tracking-normal font-medium text-gray-500">(synthetic data)</span>

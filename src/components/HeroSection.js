@@ -120,7 +120,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 grid-bg opacity-30" />
 
       {/* Radial vignette */}
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at center, transparent 0%, rgba(10, 15, 30, 0.4) 70%, rgba(10, 15, 30, 0.8) 100%)' }} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at center, transparent 0%, rgba(11, 18, 32, 0.4) 70%, rgba(11, 18, 32, 0.8) 100%)' }} />
 
       {/* Data Flow Canvas */}
       <DataFlowCanvas />
@@ -134,7 +134,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="inline-flex items-center gap-3 px-6 py-3 rounded-full mb-10 border border-cyan-500/20 backdrop-blur-sm"
-            style={{ background: 'rgba(0, 212, 255, 0.06)' }}
+            style={{ background: 'rgba(20, 184, 166, 0.06)' }}
           >
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -237,7 +237,7 @@ export default function HeroSection() {
           >
             <motion.a
               href="#projects"
-              whileHover={{ scale: 1.04, boxShadow: '0 0 50px rgba(0, 212, 255, 0.4)' }}
+              whileHover={{ scale: 1.04, boxShadow: '0 0 50px rgba(20, 184, 166, 0.4)' }}
               whileTap={{ scale: 0.98 }}
               className="btn-primary group"
             >
