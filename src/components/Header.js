@@ -65,7 +65,7 @@ export default function Header() {
                 {PERSONAL_INFO.name.split(' ')[0]}
               </span>
               <span className="text-xl font-bold gradient-text-static">.</span>
-              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-cyan-400 to-purple-500 group-hover:w-full transition-all duration-300" />
+              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-gradient-to-r from-cyan-400 to-sky-500 group-hover:w-full transition-all duration-300" />
             </button>
 
             {/* Desktop Nav */}

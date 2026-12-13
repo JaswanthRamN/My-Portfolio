@@ -1,5 +1,6 @@
 'use client';
 
+import { tc } from '@/utils/themeColor';
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { SKILLS } from '@/utils/constants';
@@ -78,7 +79,7 @@ function SkillPill({ skill, color, index, isInView }) {
       }}
       className="inline-flex items-center px-3.5 py-1.5 rounded-full text-sm border transition-all duration-300 cursor-default"
       style={{
-        color: `${color}cc`,
+        color: tc(color, 0.95),
         background: `${color}08`,
         borderColor: `${color}20`,
       }}
@@ -118,7 +119,7 @@ function SkillCategory({ category, skills, config, delay, isActive, onClick }) {
           style={{
             background: `${config.color}10`,
             border: `1px solid ${config.color}20`,
-            color: config.color,
+            color: tc(config.color),
           }}
         >
           {config.icon}
@@ -142,8 +143,8 @@ export default function SkillsSection() {
     <section id="skills" className="section-padding relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-dark-950/50" />
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent" />
-      <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-purple-500/[0.03] blur-[150px]" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-sky-500/20 to-transparent" />
+      <div className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full bg-sky-500/[0.03] blur-[150px]" />
 
       <div className="container-custom relative z-10">
         {/* Section Header */}

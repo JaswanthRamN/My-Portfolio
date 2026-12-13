@@ -66,7 +66,7 @@ function TimelineItem({ exp, index, isLast }) {
             <h4 className="text-xl font-bold text-white mb-1.5 group-hover:text-cyan-300 transition-colors duration-300">
               {exp.role}
             </h4>
-            <p className="text-cyan-400/70 font-semibold text-sm tracking-wide">
+            <p className="text-cyan-400 font-semibold text-sm tracking-wide">
               {exp.organization}
             </p>
           </div>
@@ -74,8 +74,8 @@ function TimelineItem({ exp, index, isLast }) {
             <span
               className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold border"
               style={{
-                color: index === 0 ? 'rgba(20, 184, 166, 0.9)' : 'rgba(156, 163, 175, 0.7)',
-                background: index === 0 ? 'rgba(20, 184, 166, 0.08)' : 'rgba(156, 163, 175, 0.05)',
+                color: index === 0 ? 'rgb(var(--c-teal) / 0.95)' : 'rgb(var(--gray-400) / 0.95)',
+                background: index === 0 ? 'rgb(var(--c-teal) / 0.1)' : 'rgb(var(--gray-400) / 0.08)',
                 borderColor: index === 0 ? 'rgba(20, 184, 166, 0.2)' : 'rgba(156, 163, 175, 0.1)',
               }}
             >
@@ -133,15 +133,15 @@ function EducationCard({ edu, index }) {
               border: '1px solid rgba(245, 158, 11, 0.15)',
             }}
           >
-            <FaGraduationCap className="w-5 h-5 text-purple-400" />
+            <FaGraduationCap className="w-5 h-5 text-sky-400" />
           </div>
           <div>
-            <h4 className="font-bold text-white mb-1.5 group-hover:text-purple-300 transition-colors duration-300">
+            <h4 className="font-bold text-white mb-1.5 group-hover:text-sky-300 transition-colors duration-300">
               {edu.degree}
             </h4>
             <p className="text-gray-400 text-sm mb-1">{edu.institution}</p>
             <p className="text-gray-600 text-xs font-medium">{edu.location}</p>
-            {edu.period && <p className="text-cyan-400/70 text-xs font-medium mt-1">{edu.period}</p>}
+            {edu.period && <p className="text-cyan-400 text-xs font-medium mt-1">{edu.period}</p>}
           </div>
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function ExperienceSection() {
       {/* Background */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
       <div className="absolute bottom-[30%] right-[-5%] w-[500px] h-[500px] rounded-full bg-cyan-500/[0.03] blur-[120px]" />
-      <div className="absolute top-[20%] left-[-5%] w-[400px] h-[400px] rounded-full bg-purple-500/[0.02] blur-[100px]" />
+      <div className="absolute top-[20%] left-[-5%] w-[400px] h-[400px] rounded-full bg-sky-500/[0.02] blur-[100px]" />
 
       <div className="container-custom relative z-10">
         {/* Section Header */}
@@ -219,10 +219,10 @@ export default function ExperienceSection() {
                 className="w-9 h-9 rounded-lg flex items-center justify-center"
                 style={{ background: 'rgba(245, 158, 11, 0.08)', border: '1px solid rgba(245, 158, 11, 0.15)' }}
               >
-                <FaGraduationCap className="text-purple-400 text-sm" />
+                <FaGraduationCap className="text-sky-400 text-sm" />
               </div>
               <h3 className="text-xl font-bold text-white">Education</h3>
-              <div className="h-[1px] flex-1 bg-gradient-to-r from-purple-500/20 to-transparent" />
+              <div className="h-[1px] flex-1 bg-gradient-to-r from-sky-500/20 to-transparent" />
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

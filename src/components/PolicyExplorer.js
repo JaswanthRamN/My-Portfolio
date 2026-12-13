@@ -18,7 +18,7 @@ function Delta({ value, goodWhenDown, fmt }) {
   if (value === 0) return null;
   const good = goodWhenDown ? value < 0 : value > 0;
   return (
-    <span className={`text-xs font-medium ${good ? 'text-emerald-500' : 'text-amber-500'}`}>
+    <span className="text-xs font-medium" style={{ color: `rgb(var(${good ? '--c-good' : '--c-warn'}))` }}>
       {value > 0 ? '+' : '−'}
       {fmt(Math.abs(value))} vs no action
     </span>
@@ -111,7 +111,7 @@ export default function PolicyExplorer() {
             <div className="space-y-1.5" aria-hidden="true">
               {data.map((d) => (
                 <div key={d.policy} className="flex items-center gap-2">
-                  <span className={`w-36 shrink-0 text-[10px] truncate ${selected === d.policy ? 'text-white' : 'text-gray-500'}`}>
+                  <span className={`w-36 shrink-0 text-[11px] truncate ${selected === d.policy ? 'text-white' : 'text-gray-500'}`}>
                     {d.policy.replace(', no disruption', ' (calm)').replace('Disruption, no action', 'No action')}
                   </span>
                   <div className="relative flex-1 h-3 rounded bg-dark-800/60">
@@ -124,7 +124,7 @@ export default function PolicyExplorer() {
                       style={{ left: `${scale(d.fillMin)}%`, width: `${scale(d.fillMax) - scale(d.fillMin)}%` }}
                     />
                   </div>
-                  <span className="w-10 text-right text-[10px] tabular-nums text-gray-400">{d.fill}%</span>
+                  <span className="w-10 text-right text-[11px] tabular-nums text-gray-400">{d.fill}%</span>
                 </div>
               ))}
             </div>

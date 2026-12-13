@@ -1,5 +1,6 @@
 'use client';
 
+import { tc } from '@/utils/themeColor';
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { PERSONAL_INFO } from '@/utils/constants';
@@ -28,7 +29,16 @@ const contactItems = [
     color: '#f59e0b',
     isLink: true,
     getHref: (info) => info.linkedin,
-    getValue: () => 'linkedin.com/in/jaswanth-ram-nagabhyrava-0740151b3',
+    getValue: () => 'Jaswanth Ram Nagabhyrava',
+    external: true,
+  },
+  {
+    icon: FaGithub,
+    label: 'GitHub',
+    color: '#f59e0b',
+    isLink: true,
+    getHref: (info) => info.github,
+    getValue: () => 'JaswanthRamN',
     external: true,
   },
 ];
@@ -58,11 +68,11 @@ function ContactCard({ item, index }) {
             boxShadow: `0 0 0 0 ${color}00`,
           }}
         >
-          <Icon className="w-5 h-5 transition-all duration-300" style={{ color }} />
+          <Icon className="w-5 h-5 transition-all duration-300" style={{ color: tc(color) }} />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-[10px] font-bold text-gray-600 uppercase tracking-[0.2em] mb-1">{label}</div>
-          <div className="text-white font-medium text-sm truncate group-hover:text-cyan-300 transition-colors duration-300">
+          <div className="text-[11px] font-bold text-gray-600 uppercase tracking-[0.2em] mb-1">{label}</div>
+          <div className="text-white font-medium text-sm break-words group-hover:text-cyan-300 transition-colors duration-300">
             {getValue(PERSONAL_INFO)}
           </div>
         </div>
@@ -96,7 +106,7 @@ export default function ContactSection() {
   return (
     <section id="contact" className="section-padding relative overflow-hidden">
       {/* Background */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/20 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-sky-500/20 to-transparent" />
 
       {/* Aurora background */}
       <div className="absolute inset-0 overflow-hidden">
@@ -110,7 +120,7 @@ export default function ContactSection() {
           transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] rounded-full bg-purple-500/[0.04] blur-[130px]"
+          className="absolute bottom-[10%] right-[10%] w-[500px] h-[500px] rounded-full bg-sky-500/[0.04] blur-[130px]"
           animate={{
             x: [0, -50, 40, 0],
             y: [0, 30, -50, 0],
@@ -119,7 +129,7 @@ export default function ContactSection() {
           transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute top-[50%] left-[50%] w-[400px] h-[400px] rounded-full bg-pink-500/[0.02] blur-[120px]"
+          className="absolute top-[50%] left-[50%] w-[400px] h-[400px] rounded-full bg-amber-500/[0.02] blur-[120px]"
           animate={{
             x: [0, 40, -40, 0],
             y: [0, -30, 20, 0],
@@ -173,33 +183,6 @@ export default function ContactSection() {
               <span>Send me an email</span>
               <FaArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </motion.a>
-          </motion.div>
-
-          {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.6 }}
-            className="flex items-center justify-center gap-4 mt-12"
-          >
-            {[
-              { href: PERSONAL_INFO.linkedin, icon: FaLinkedin, label: 'LinkedIn' },
-              { href: PERSONAL_INFO.github, icon: FaGithub, label: 'GitHub' },
-              { href: `mailto:${PERSONAL_INFO.email}`, icon: FaEnvelope, label: 'Email' },
-            ].map(({ href, icon: Icon, label }) => (
-              <motion.a
-                key={label}
-                href={href}
-                target={label !== 'Email' ? '_blank' : undefined}
-                rel={label !== 'Email' ? 'noopener noreferrer' : undefined}
-                whileHover={{ y: -4, scale: 1.15 }}
-                className="social-icon-btn"
-                aria-label={label}
-              >
-                <Icon className="w-5 h-5" />
-              </motion.a>
-            ))}
           </motion.div>
         </div>
       </div>

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { HERO, PERSONAL_INFO } from '@/utils/constants';
-import { FaLinkedin, FaGithub, FaEnvelope, FaChevronDown } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 import DataFlowCanvas from './DataFlowCanvas';
 
 function AnimatedCounter({ target, duration = 2000 }) {
@@ -111,8 +111,8 @@ export default function HeroSection() {
       {/* Aurora gradient background */}
       <div className="absolute inset-0 overflow-hidden">
         <FloatingOrb className="top-[-20%] left-[-10%] w-[700px] h-[700px] bg-cyan-500/[0.07]" delay={0} />
-        <FloatingOrb className="bottom-[-15%] right-[-10%] w-[600px] h-[600px] bg-purple-500/[0.06]" delay={2} />
-        <FloatingOrb className="top-[40%] right-[20%] w-[400px] h-[400px] bg-pink-500/[0.04]" delay={4} />
+        <FloatingOrb className="bottom-[-15%] right-[-10%] w-[600px] h-[600px] bg-sky-500/[0.06]" delay={2} />
+        <FloatingOrb className="top-[40%] right-[20%] w-[400px] h-[400px] bg-amber-500/[0.04]" delay={4} />
         <FloatingOrb className="bottom-[30%] left-[10%] w-[350px] h-[350px] bg-green-500/[0.03]" delay={6} />
       </div>
 
@@ -140,7 +140,7 @@ export default function HeroSection() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
             </span>
-            <span className="text-sm font-medium text-cyan-300/80 tracking-wide">Available for opportunities</span>
+            <span className="text-sm font-medium text-cyan-300 tracking-wide">Available for opportunities</span>
           </motion.div>
 
           {/* Name */}
@@ -148,10 +148,10 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-base md:text-lg font-semibold uppercase tracking-[0.25em] text-gray-300 mb-5"
+            className="text-base md:text-lg font-semibold uppercase tracking-[0.15em] sm:tracking-[0.25em] text-gray-300 mb-5"
           >
             {PERSONAL_INFO.name}
-            <span className="block mt-2 text-xs md:text-sm tracking-[0.2em] text-cyan-400/80">
+            <span className="block mt-2 text-[11px] sm:text-xs md:text-sm tracking-[0.08em] sm:tracking-[0.2em] text-cyan-400">
               Data Analyst · CRM · ERP · Supply Chain
             </span>
           </motion.p>
@@ -216,7 +216,7 @@ export default function HeroSection() {
                 <div className="text-sm text-gray-500 group-hover:text-gray-400 transition-colors leading-snug">
                   {stat.label.split(' · ')[0]}
                   {stat.label.includes(' · ') && (
-                    <span className="block mt-1 text-[10px] uppercase tracking-[0.18em] text-cyan-400/60">{stat.label.split(' · ')[1]}</span>
+                    <span className="block mt-1 text-[11px] uppercase tracking-[0.18em] text-cyan-400">{stat.label.split(' · ')[1]}</span>
                   )}
                 </div>
                 {/* Decorative corner accent */}
@@ -282,25 +282,6 @@ export default function HeroSection() {
             ))}
           </motion.div>
         </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <motion.button
-            onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="flex flex-col items-center gap-2 text-gray-600 hover:text-cyan-400 transition-colors group"
-          >
-            <span className="text-[10px] font-semibold tracking-[0.3em] uppercase text-gray-600 group-hover:text-cyan-400 transition-colors">Explore</span>
-            <div className="w-[1px] h-8 bg-gradient-to-b from-cyan-500/50 to-transparent" />
-            <FaChevronDown className="w-3 h-3" />
-          </motion.button>
-        </motion.div>
       </motion.div>
     </section>
   );

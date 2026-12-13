@@ -21,7 +21,7 @@ export default function Footer() {
               <span className="gradient-text-static">.</span>
             </p>
             <p className="text-gray-600 text-sm">
-              &copy; {currentYear} All rights reserved.
+              &copy; {currentYear} {PERSONAL_INFO.name}
             </p>
           </div>
 
@@ -31,6 +31,7 @@ export default function Footer() {
               { label: 'Work', id: 'projects' },
               { label: 'Skills', id: 'skills' },
               { label: 'Experience', id: 'experience' },
+              { label: 'Contact', id: 'contact' },
             ].map((item) => (
               <a
                 key={item.id}
@@ -66,7 +67,7 @@ export default function Footer() {
 
         {/* Bottom accent */}
         <div className="mt-10 flex justify-center">
-          <div className="w-20 h-[2px] rounded-full bg-gradient-to-r from-cyan-500/30 via-purple-500/30 to-pink-500/30" />
+          <div className="w-20 h-[2px] rounded-full bg-gradient-to-r from-cyan-500/30 via-sky-500/30 to-amber-500/30" />
         </div>
       </div>
     </footer>

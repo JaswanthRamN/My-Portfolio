@@ -1,5 +1,6 @@
 'use client';
 
+import { tc } from '@/utils/themeColor';
 import { useRef, useState } from 'react';
 import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { PROJECTS } from '@/utils/constants';
@@ -71,7 +72,7 @@ function ProjectCard({ project, index }) {
             <div className="flex items-start justify-between gap-4 mb-8">
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="text-[11px] font-bold tracking-[0.3em] uppercase" style={{ color: `${accentColor}99` }}>
+                  <span className="text-[11px] font-bold tracking-[0.3em] uppercase" style={{ color: tc(accentColor, 0.95) }}>
                     Project {String(index + 1).padStart(2, '0')}
                   </span>
                   <div className="h-[1px] flex-1 max-w-[60px]" style={{ background: `linear-gradient(90deg, ${accentColor}40, transparent)` }} />
@@ -99,6 +100,7 @@ function ProjectCard({ project, index }) {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${project.title} on GitHub`}
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   whileTap={{ scale: 0.95 }}
                   className="w-12 h-12 flex items-center justify-center rounded-xl border border-dark-700/50 text-gray-500 hover:text-cyan-400 hover:border-cyan-500/30 transition-all duration-300 flex-shrink-0"
@@ -112,7 +114,7 @@ function ProjectCard({ project, index }) {
             <div className="mb-8">
             {project.findings && (
               <div className="p-5 rounded-xl border border-cyan-500/20" style={{ background: 'rgba(20, 184, 166, 0.04)' }}>
-                <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300/80 mb-4">
+                <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300 mb-4">
                   What I found
                   <span className="normal-case tracking-normal font-medium text-gray-500">(synthetic data)</span>
                 </h4>
@@ -143,7 +145,7 @@ function ProjectCard({ project, index }) {
               {/* Context & Approach */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-5 rounded-xl bg-dark-800/30 border border-dark-700/20 hover:border-dark-700/40 transition-colors">
-                  <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: `${accentColor}80` }}>
+                  <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] mb-3" style={{ color: tc(accentColor, 0.9) }}>
                     Context
                   </h4>
                   <p className="text-gray-400 leading-relaxed text-sm">
@@ -151,7 +153,7 @@ function ProjectCard({ project, index }) {
                   </p>
                 </div>
                 <div className="p-5 rounded-xl bg-dark-800/30 border border-dark-700/20 hover:border-dark-700/40 transition-colors">
-                  <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-purple-400/70 mb-3">
+                  <h4 className="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-400/70 mb-3">
                     Approach
                   </h4>
                   <p className="text-gray-400 leading-relaxed text-sm">
@@ -192,7 +194,7 @@ function ProjectCard({ project, index }) {
                 {Object.entries(project.metrics).map(([key, value]) => (
                   <div key={key} className="group/metric">
                     <div className="text-xl font-bold gradient-text-static group-hover/metric:text-glow transition-all">{value}</div>
-                    <div className="text-[10px] text-gray-600 uppercase tracking-[0.15em] mt-1 font-medium">{key}</div>
+                    <div className="text-[11px] text-gray-600 uppercase tracking-[0.15em] mt-1 font-medium">{key}</div>
                   </div>
                 ))}
               </div>
@@ -224,7 +226,7 @@ export default function ProjectsSection() {
     <section id="projects" className="section-padding relative overflow-hidden">
       {/* Background */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent" />
-      <div className="absolute top-[30%] right-[-10%] w-[500px] h-[500px] rounded-full bg-purple-500/[0.03] blur-[120px]" />
+      <div className="absolute top-[30%] right-[-10%] w-[500px] h-[500px] rounded-full bg-sky-500/[0.03] blur-[120px]" />
       <div className="absolute bottom-[20%] left-[-10%] w-[400px] h-[400px] rounded-full bg-cyan-500/[0.03] blur-[100px]" />
 
       <div className="container-custom relative z-10">
@@ -273,7 +275,7 @@ export default function ProjectsSection() {
                   {Object.entries(project.metrics).map(([key, value]) => (
                     <div key={key}>
                       <div className="text-sm font-semibold text-gray-200">{value}</div>
-                      <div className="text-[10px] text-gray-600 uppercase tracking-[0.15em]">{key}</div>
+                      <div className="text-[11px] text-gray-600 uppercase tracking-[0.15em]">{key}</div>
                     </div>
                   ))}
                 </div>

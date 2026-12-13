@@ -4,6 +4,12 @@
 
 /* ===== Theme variables (dark default, html.light override) ===== */
 :root {
+  --c-good: 52 211 153;
+  --c-warn: 251 191 36;
+  --c-teal: 20 184 166;
+  --c-amber: 245 158 11;
+  --c-orange: 255 179 71;
+  --c-sky: 14 165 233;
   --dark-50: 241 245 249;
   --dark-100: 226 232 240;
   --dark-200: 203 213 225;
@@ -24,12 +30,18 @@
   --gray-200: 229 231 235;
   --gray-300: 209 213 219;
   --gray-400: 156 163 175;
-  --gray-500: 107 114 128;
-  --gray-600: 75 85 99;
+  --gray-500: 138 148 166;
+  --gray-600: 122 132 150;
   --gray-700: 55 65 81;
   --white: 255 255 255;
 }
 html.light {
+  --c-good: 4 120 87;
+  --c-warn: 180 83 9;
+  --c-teal: 13 107 100;
+  --c-amber: 161 72 7;
+  --c-orange: 194 65 12;
+  --c-sky: 3 105 161;
   --dark-50: 15 23 42;
   --dark-100: 30 41 59;
   --dark-200: 51 65 85;
@@ -42,16 +54,16 @@ html.light {
   --dark-900: 255 255 255;
   --dark-950: 246 248 251;
   --cyan-200: 15 118 110;
-  --cyan-300: 15 118 110;
-  --cyan-400: 13 148 136;
+  --cyan-300: 13 107 100;
+  --cyan-400: 13 107 100;
   --cyan-500: 13 148 136;
   --cyan-600: 15 118 110;
   --cyan-700: 17 94 89;
   --gray-200: 30 41 59;
   --gray-300: 51 65 85;
   --gray-400: 71 85 105;
-  --gray-500: 100 116 139;
-  --gray-600: 100 116 139;
+  --gray-500: 82 97 120;
+  --gray-600: 82 97 120;
   --gray-700: 148 163 184;
   --white: 15 23 42;
 }
@@ -106,7 +118,7 @@ html.light { color-scheme: light; }
   }
 
   .section-padding {
-    @apply py-24 md:py-32 lg:py-40;
+    @apply py-20 md:py-24 lg:py-28;
   }
 
   /* ===== Premium Glass Card ===== */
@@ -230,7 +242,7 @@ html.light { color-scheme: light; }
   /* ===== Tags ===== */
   .tag {
     @apply inline-block px-3 py-1 text-xs font-medium rounded-full border transition-all duration-300;
-    color: rgba(20, 184, 166, 0.75);
+    color: rgba(20, 184, 166, 0.95);
     background: rgba(20, 184, 166, 0.06);
     border-color: rgba(20, 184, 166, 0.12);
   }
@@ -244,7 +256,7 @@ html.light { color-scheme: light; }
   /* ===== Section Headers ===== */
   .section-label {
     @apply inline-flex items-center gap-2 text-caption uppercase tracking-widest font-semibold mb-6;
-    color: rgba(20, 184, 166, 0.6);
+    color: rgba(20, 184, 166, 0.95);
   }
 
   .section-label::before {
@@ -365,12 +377,8 @@ html.light .btn-primary { color: #fff; }
 html.light .noise-overlay::after { opacity: 0.02; }
 html.light canvas { opacity: 0.45; }
 .theme-fade, .theme-fade * { transition: background-color .25s ease, color .25s ease, border-color .25s ease !important; }
-
-/* Readable accent text on light backgrounds (inline hex colors in components) */
-html.light [style*="color: rgb(245, 158, 11"],
-html.light [style*="color: rgba(245, 158, 11"] { color: rgb(180, 83, 9) !important; }
-html.light [style*="color: rgb(20, 184, 166"],
-html.light [style*="color: rgba(20, 184, 166"] { color: rgb(15, 118, 110) !important; }
 html.light .tag { color: rgb(15, 118, 110); }
 html.light .section-label { color: rgb(15, 118, 110); }
-html.light .gradient-text-static, html.light .gradient-text { filter: saturate(1.1) brightness(0.85); }
+html.light .text-sky-400, html.light .text-sky-300 { color: rgb(3 105 161); }
+html.light .gradient-text { background-image: linear-gradient(135deg, #0f766e, #0369a1, #0284c7, #0f766e); background-size: 300% 300%; }
+html.light .gradient-text-static { background-image: linear-gradient(135deg, #0f766e, #0369a1); }
