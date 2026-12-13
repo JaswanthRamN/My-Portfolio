@@ -29,8 +29,8 @@ export default function Footer() {
           <div className="flex gap-8 text-sm">
             {[
               { label: 'Work', id: 'projects' },
-              { label: 'Skills', id: 'skills' },
               { label: 'Experience', id: 'experience' },
+              { label: 'Skills', id: 'skills' },
               { label: 'Contact', id: 'contact' },
             ].map((item) => (
               <a
