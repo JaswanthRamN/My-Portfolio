@@ -214,7 +214,10 @@ export default function HeroSection() {
                   </div>
                 </div>
                 <div className="text-sm text-gray-500 group-hover:text-gray-400 transition-colors leading-snug">
-                  {stat.label}
+                  {stat.label.split(' · ')[0]}
+                  {stat.label.includes(' · ') && (
+                    <span className="block mt-1 text-[10px] uppercase tracking-[0.18em] text-cyan-400/60">{stat.label.split(' · ')[1]}</span>
+                  )}
                 </div>
                 {/* Decorative corner accent */}
                 <div className="absolute top-0 right-0 w-12 h-12 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
