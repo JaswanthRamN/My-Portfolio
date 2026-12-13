@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PERSONAL_INFO } from '@/utils/constants';
+import ThemeToggle from '@/components/ThemeToggle';
 
 const navItems = [
   { label: 'Work', id: 'projects' },
@@ -90,6 +91,7 @@ export default function Header() {
                   )}
                 </button>
               ))}
+              <ThemeToggle className="ml-3" />
               <motion.a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 whileHover={{ scale: 1.04 }}
@@ -101,9 +103,11 @@ export default function Header() {
             </div>
 
             {/* Mobile Toggle */}
+            <div className="md:hidden flex items-center gap-2">
+            <ThemeToggle />
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden relative w-10 h-10 flex items-center justify-center"
+              className="relative w-10 h-10 flex items-center justify-center"
               aria-label="Toggle menu"
             >
               <div className="flex flex-col gap-1.5">
@@ -121,6 +125,7 @@ export default function Header() {
                 />
               </div>
             </button>
+            </div>
           </div>
         </nav>
       </motion.header>

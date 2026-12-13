@@ -120,7 +120,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 grid-bg opacity-30" />
 
       {/* Radial vignette */}
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at center, transparent 0%, rgba(11, 18, 32, 0.4) 70%, rgba(11, 18, 32, 0.8) 100%)' }} />
+      <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at center, transparent 0%, rgb(var(--dark-950) / 0.4) 70%, rgb(var(--dark-950) / 0.8) 100%)' }} />
 
       {/* Data Flow Canvas */}
       <DataFlowCanvas />

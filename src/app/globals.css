@@ -2,6 +2,62 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===== Theme variables (dark default, html.light override) ===== */
+:root {
+  --dark-50: 241 245 249;
+  --dark-100: 226 232 240;
+  --dark-200: 203 213 225;
+  --dark-300: 148 163 184;
+  --dark-400: 100 116 139;
+  --dark-500: 71 85 105;
+  --dark-600: 51 65 85;
+  --dark-700: 30 41 59;
+  --dark-800: 22 32 51;
+  --dark-900: 17 24 39;
+  --dark-950: 11 18 32;
+  --cyan-200: 153 246 228;
+  --cyan-300: 94 234 212;
+  --cyan-400: 45 212 191;
+  --cyan-500: 20 184 166;
+  --cyan-600: 13 148 136;
+  --cyan-700: 15 118 110;
+  --gray-200: 229 231 235;
+  --gray-300: 209 213 219;
+  --gray-400: 156 163 175;
+  --gray-500: 107 114 128;
+  --gray-600: 75 85 99;
+  --gray-700: 55 65 81;
+  --white: 255 255 255;
+}
+html.light {
+  --dark-50: 15 23 42;
+  --dark-100: 30 41 59;
+  --dark-200: 51 65 85;
+  --dark-300: 71 85 105;
+  --dark-400: 100 116 139;
+  --dark-500: 148 163 184;
+  --dark-600: 203 213 225;
+  --dark-700: 219 227 238;
+  --dark-800: 238 242 247;
+  --dark-900: 255 255 255;
+  --dark-950: 246 248 251;
+  --cyan-200: 15 118 110;
+  --cyan-300: 15 118 110;
+  --cyan-400: 13 148 136;
+  --cyan-500: 13 148 136;
+  --cyan-600: 15 118 110;
+  --cyan-700: 17 94 89;
+  --gray-200: 30 41 59;
+  --gray-300: 51 65 85;
+  --gray-400: 71 85 105;
+  --gray-500: 100 116 139;
+  --gray-600: 100 116 139;
+  --gray-700: 148 163 184;
+  --white: 15 23 42;
+}
+html { color-scheme: dark; }
+html.light { color-scheme: light; }
+
 /* ===== Premium Dark Theme Foundation ===== */
 @layer base {
   * {
@@ -11,7 +67,7 @@
   html {
     @apply scroll-smooth;
     scrollbar-width: thin;
-    scrollbar-color: rgba(20, 184, 166, 0.2) rgba(11, 18, 32, 0.3);
+    scrollbar-color: rgba(20, 184, 166, 0.2) rgb(var(--dark-950) / 0.3);
   }
 
   body {
@@ -23,7 +79,7 @@
     width: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: rgba(11, 18, 32, 0.3);
+    background: rgb(var(--dark-950) / 0.3);
   }
   ::-webkit-scrollbar-thumb {
     background: rgba(20, 184, 166, 0.2);
@@ -39,7 +95,7 @@
 
   ::selection {
     background: rgba(20, 184, 166, 0.2);
-    color: white;
+    color: rgb(var(--white));
   }
 }
 
@@ -162,7 +218,7 @@
   /* ===== Social Icon Button ===== */
   .social-icon-btn {
     @apply w-12 h-12 flex items-center justify-center rounded-xl border border-dark-700/40 text-gray-500 transition-all duration-300;
-    background: rgba(11, 18, 32, 0.4);
+    background: rgb(var(--dark-950) / 0.4);
   }
 
   .social-icon-btn:hover {
@@ -214,7 +270,7 @@
   /* ===== Header Glass ===== */
   .header-glass {
     @apply bg-dark-950/60 backdrop-blur-2xl;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgb(var(--white) / 0.06);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
   }
 
@@ -297,3 +353,24 @@ section {
 .perspective-\[1000px\] {
   perspective: 1000px;
 }
+
+/* ===== Light-mode adjustments ===== */
+html.light .glass-card:hover,
+html.light .project-card:hover,
+html.light .experience-card:hover {
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+html.light .header-glass { box-shadow: 0 2px 20px rgba(15, 23, 42, 0.05); }
+html.light .btn-primary { color: #fff; }
+html.light .noise-overlay::after { opacity: 0.02; }
+html.light canvas { opacity: 0.45; }
+.theme-fade, .theme-fade * { transition: background-color .25s ease, color .25s ease, border-color .25s ease !important; }
+
+/* Readable accent text on light backgrounds (inline hex colors in components) */
+html.light [style*="color: rgb(245, 158, 11"],
+html.light [style*="color: rgba(245, 158, 11"] { color: rgb(180, 83, 9) !important; }
+html.light [style*="color: rgb(20, 184, 166"],
+html.light [style*="color: rgba(20, 184, 166"] { color: rgb(15, 118, 110) !important; }
+html.light .tag { color: rgb(15, 118, 110); }
+html.light .section-label { color: rgb(15, 118, 110); }
+html.light .gradient-text-static, html.light .gradient-text { filter: saturate(1.1) brightness(0.85); }
