@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ScrollProgress from '@/components/ScrollProgress'
+import ChatBot from '@/components/ChatBot'
 import { SITE_NAME, SITE_DESCRIPTION } from '@/utils/constants'
 
 const inter = Inter({
@@ -51,6 +52,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <Footer />
+        <ChatBot />
       </body>
     </html>
   )
