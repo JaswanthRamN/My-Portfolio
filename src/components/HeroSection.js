@@ -191,7 +191,7 @@ export default function HeroSection() {
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.4 }}
+            transition={{ duration: 0.7, delay: 1.0 }}
             className="text-lg md:text-xl text-gray-400 mb-14 max-w-3xl mx-auto leading-relaxed"
           >
             {HERO.subheadline}
@@ -201,7 +201,7 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.6 }}
+            transition={{ duration: 0.8, delay: 1.2 }}
             className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14 max-w-4xl mx-auto"
           >
             {HERO.impactStats.map((stat, index) => (
@@ -236,7 +236,7 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 1.8 }}
+            transition={{ duration: 0.7, delay: 1.4 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
           >
             <motion.a
@@ -264,7 +264,7 @@ export default function HeroSection() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 2 }}
+            transition={{ duration: 0.7, delay: 1.6 }}
             className="flex items-center justify-center gap-4"
           >
             {[

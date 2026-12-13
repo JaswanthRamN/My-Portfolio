@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaCommentDots, FaTimes, FaPaperPlane } from 'react-icons/fa';
+import { FaCommentDots, FaTimes, FaPaperPlane, FaEnvelope } from 'react-icons/fa';
+import { PERSONAL_INFO } from '@/utils/constants';
 import { answer, GREETING, SUGGESTIONS } from '@/utils/chatbot';
 import { CHAT_EVENT } from './Shortcuts';
 
@@ -31,6 +32,13 @@ export default function ChatBot() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
+
+  const hasUser = messages.some((m) => m.from === 'user');
+  const emailChat = () => {
+    const lines = messages.map((m) => `${m.from === 'user' ? 'Me' : 'Assistant'}: ${m.text}`).join('\n\n');
+    const body = `Hi Jaswanth,\n\nI was chatting with the assistant on your portfolio and would like to follow up.\n\n---\n${lines}`.slice(0, 1800);
+    window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent('Following up from your portfolio')}&body=${encodeURIComponent(body)}`;
+  };
 
   const send = (text, projectId = null) => {
     const q = (text ?? input).trim();
@@ -64,6 +72,17 @@ export default function ChatBot() {
                 <p className="text-sm font-semibold text-white">Ask about Jaswanth</p>
                 <p className="text-[11px] text-gray-500">Automated assistant · answers from this portfolio</p>
               </div>
+              <div className="flex items-center gap-1">
+              {hasUser && (
+                <button
+                  onClick={emailChat}
+                  aria-label="Email this chat to Jaswanth"
+                  title="Email this chat to Jaswanth"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:text-cyan-400 transition-colors"
+                >
+                  <FaEnvelope />
+                </button>
+              )}
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close chat"
@@ -71,6 +90,7 @@ export default function ChatBot() {
               >
                 <FaTimes />
               </button>
+              </div>
             </div>
 
             <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 text-sm" aria-live="polite">

@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import ShareDialog from './ShareDialog';
 import { HELP_EVENT } from './Shortcuts';
+import { usePrefs } from './Providers';
 import { PERSONAL_INFO } from '@/utils/constants';
 import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { fontStep, bumpFont } = usePrefs();
 
   return (
     <footer className="relative border-t border-dark-800/30">
@@ -68,15 +70,38 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex justify-center items-center gap-6">
+        <div className="mt-8 flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-sm">
+          <Link href="/summary" className="font-medium text-gray-500 hover:text-cyan-400 transition-colors">30-second summary</Link>
+          <Link href="/notes" className="font-medium text-gray-500 hover:text-cyan-400 transition-colors">Notes</Link>
           <ShareDialog />
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event(HELP_EVENT))}
-            className="hidden sm:inline text-sm font-medium text-gray-500 hover:text-cyan-400 transition-colors"
+            className="hidden sm:inline font-medium text-gray-500 hover:text-cyan-400 transition-colors"
           >
             Keyboard shortcuts
           </button>
+          <span className="inline-flex items-center gap-1 text-gray-500">
+            Text size
+            <button
+              type="button"
+              onClick={() => bumpFont(-1)}
+              disabled={fontStep === 0}
+              aria-label="Smaller text"
+              className="w-8 h-8 rounded-md border border-dark-700/50 hover:text-cyan-400 disabled:opacity-40 transition-colors"
+            >
+              A−
+            </button>
+            <button
+              type="button"
+              onClick={() => bumpFont(1)}
+              disabled={fontStep === 2}
+              aria-label="Larger text"
+              className="w-8 h-8 rounded-md border border-dark-700/50 hover:text-cyan-400 disabled:opacity-40 transition-colors"
+            >
+              A+
+            </button>
+          </span>
         </div>
 
         {/* Bottom accent */}

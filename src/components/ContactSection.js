@@ -1,7 +1,7 @@
 'use client';
 
 import { tc } from '@/utils/themeColor';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { PERSONAL_INFO } from '@/utils/constants';
 import { FaLinkedin, FaGithub, FaEnvelope, FaMapMarkerAlt, FaArrowRight } from 'react-icons/fa';
@@ -102,7 +102,28 @@ function ContactCard({ item, index }) {
   );
 }
 
+const TOPICS = [
+  {
+    key: 'hiring',
+    label: "I'm hiring",
+    subject: 'Data Analyst role',
+    body: 'Hi Jaswanth,\n\nI came across your portfolio and would like to talk about a role.\n\nCompany: \nRole: \nBest time to talk: \n',
+  },
+  {
+    key: 'project',
+    label: 'Project idea',
+    subject: 'A data project idea',
+    body: 'Hi Jaswanth,\n\nI have a data project in mind.\n\nWhat we need to decide: \nData we have: \n',
+  },
+  { key: 'hello', label: 'Just saying hi', subject: 'Hello from your portfolio', body: 'Hi Jaswanth,\n\n' },
+];
+
 export default function ContactSection() {
+  const [topic, setTopic] = useState(null);
+  const t = TOPICS.find((x) => x.key === topic);
+  const href = t
+    ? `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`
+    : `mailto:${PERSONAL_INFO.email}`;
   return (
     <section id="contact" className="section-padding relative overflow-hidden">
       {/* Background */}
@@ -173,8 +194,25 @@ export default function ContactSection() {
             transition={{ delay: 0.4 }}
             className="text-center"
           >
+            <div role="group" aria-label="What is your email about?" className="flex flex-wrap justify-center gap-2 mb-6">
+              {TOPICS.map((x) => (
+                <button
+                  key={x.key}
+                  type="button"
+                  aria-pressed={topic === x.key}
+                  onClick={() => setTopic(topic === x.key ? null : x.key)}
+                  className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+                    topic === x.key
+                      ? 'border-cyan-500/60 bg-cyan-500/15 text-cyan-300'
+                      : 'border-dark-700/50 text-gray-400 hover:text-white hover:border-cyan-500/30'
+                  }`}
+                >
+                  {x.label}
+                </button>
+              ))}
+            </div>
             <motion.a
-              href={`mailto:${PERSONAL_INFO.email}`}
+              href={href}
               whileHover={{ scale: 1.04, boxShadow: '0 0 50px rgba(20, 184, 166, 0.35)' }}
               whileTap={{ scale: 0.98 }}
               className="btn-primary text-lg px-10 py-4 group"

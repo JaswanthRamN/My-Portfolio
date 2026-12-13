@@ -6,6 +6,7 @@ import {
   EXPERIENCE,
   EDUCATION,
 } from '@/utils/constants';
+import { NOTES } from '@/data/notes';
 
 // Rule-based answers built only from the portfolio's own data (no external AI service).
 
@@ -133,10 +134,24 @@ export function answer(input, ctx = {}, forceProjectId = null) {
 
   if (has(q, ['case study', 'case studies', 'deep dive', 'write up', 'writeup'])) {
     return {
-      text: 'There is a full case study for the Supply Chain Digital Twin: the question, how it works, results for all 7 policies, and what the results do not show.',
-      links: [{ label: 'Read the case study', href: PROJECTS[0].caseStudy }, { label: 'Open the explorer', href: '/#explore' }],
+      text: 'There are three case studies: the Supply Chain Digital Twin (all 7 policies compared), the Customer Support SLA project and the Automotive operations platform. Each has the question, what I found, how I built it, and what it does not show.',
+      links: PROJECTS.filter((p) => p.caseStudy).map((p) => ({ label: shortName(p), href: p.caseStudy })),
       chips: ['Tell me about the supply chain project'],
-      ctx: { projectId: PROJECTS[0].id },
+      ctx: { projectId: null },
+    };
+  }
+
+  if (has(q, ['summary', 'short on time', 'quick look', '30 second', 'tldr', 'tl;dr', 'overview'])) {
+    return {
+      text: 'Short on time? The 30-second summary has the role, three strongest projects, tools and contact on one page.',
+      links: [{ label: '30-second summary', href: '/summary' }],
+    };
+  }
+
+  if (has(q, ['notes', 'blog', 'article', 'writing', 'post', 'wrote'])) {
+    return {
+      text: 'I wrote a few short notes from my own project findings:\n' + NOTES.map((n) => `• ${n.title}`).join('\n'),
+      links: [{ label: 'All notes', href: '/notes' }],
     };
   }
 

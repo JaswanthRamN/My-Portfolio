@@ -244,7 +244,7 @@ export default function ProjectsSection() {
   const visible = PROJECTS.filter((p) => filter.ids.includes(p.id));
   const featured = visible.filter((p) => PROJECTS.indexOf(p) < 4);
   const more = visible.filter((p) => PROJECTS.indexOf(p) >= 4);
-  const isSkill = filter.key.startsWith('skill:');
+  const isCustom = !PRESET_FILTERS.some((f) => f.key === filter.key);
 
   return (
     <section id="projects" className="section-padding relative overflow-hidden">
@@ -289,14 +289,14 @@ export default function ProjectsSection() {
                 {f.label}
               </button>
             ))}
-            {isSkill && (
+            {isCustom && (
               <button
                 type="button"
                 aria-pressed="true"
                 onClick={() => setFilter(PRESET_FILTERS[0])}
                 className="px-4 py-2 rounded-full text-sm font-medium border border-cyan-500/60 bg-cyan-500/15 text-cyan-300"
               >
-                Skill: {filter.label} <span aria-hidden="true">✕</span>
+                {filter.key.startsWith('skill:') ? `Skill: ${filter.label}` : filter.label} <span aria-hidden="true">✕</span>
                 <span className="sr-only">(clear)</span>
               </button>
             )}

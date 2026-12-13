@@ -6,8 +6,10 @@ import { usePrefs } from './Providers';
 
 export const CHAT_EVENT = 'portfolio:chat-open';
 export const HELP_EVENT = 'portfolio:shortcuts';
+export const PALETTE_EVENT = 'portfolio:palette';
 
 const ROWS = [
+  ['Ctrl K', 'Search and jump anywhere'],
   ['/', 'Open the chat assistant'],
   ['T', 'Switch dark / light mode'],
   ['C', 'Calm mode (reduce motion)'],

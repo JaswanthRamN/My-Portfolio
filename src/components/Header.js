@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { PERSONAL_INFO } from '@/utils/constants';
 import ThemeToggle from '@/components/ThemeToggle';
 import CalmToggle from '@/components/CalmToggle';
+import { FaSearch } from 'react-icons/fa';
+import { PALETTE_EVENT } from '@/components/Shortcuts';
 
 const navItems = [
   { label: 'Work', id: 'projects' },
@@ -107,7 +109,16 @@ export default function Header() {
                   )}
                 </button>
               ))}
-              <ThemeToggle className="ml-3" />
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(PALETTE_EVENT))}
+                aria-label="Search and jump (Ctrl K)"
+                title="Search (Ctrl K)"
+                className="ml-3 w-10 h-10 flex items-center justify-center rounded-lg text-gray-400 hover:text-cyan-400 border border-dark-700/50 transition-colors"
+              >
+                <FaSearch className="w-4 h-4" />
+              </button>
+              <ThemeToggle className="ml-2" />
               <CalmToggle className="ml-2" />
               <motion.a
                 href={`mailto:${PERSONAL_INFO.email}`}
@@ -176,7 +187,19 @@ export default function Header() {
                     <span className="text-sm text-gray-700 font-mono group-hover:text-cyan-600 transition-colors">0{i + 1}</span>
                   </motion.button>
                 ))}
-                <CalmToggle label className="mt-6 self-start" />
+                <div className="mt-6 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      window.dispatchEvent(new Event(PALETTE_EVENT));
+                    }}
+                    className="flex items-center gap-2 px-4 h-10 text-sm font-medium rounded-lg border border-dark-700/50 text-gray-400 hover:text-cyan-400 transition-colors"
+                  >
+                    <FaSearch className="w-4 h-4" /> Search
+                  </button>
+                  <CalmToggle label />
+                </div>
                 <motion.a
                   initial={{ opacity: 0, x: -30 }}
                   animate={{ opacity: 1, x: 0 }}
