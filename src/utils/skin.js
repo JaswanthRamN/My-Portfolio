@@ -16,3 +16,11 @@ export function setSkin(id) {
   try { localStorage.setItem('skin', id); } catch (e) {}
   window.dispatchEvent(new Event('portfolio:skin'));
 }
+
+// Each style gives the chat assistant its own name. It stays an automated assistant either way.
+export const BOT_NAMES = {
+  notebook: 'Cell',
+  executive: 'Ask Jas',
+  terminal: 'jas-bot',
+  blueprint: 'Spec Desk',
+};

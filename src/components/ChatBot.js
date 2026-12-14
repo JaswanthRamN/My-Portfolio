@@ -6,6 +6,7 @@ import { FaCommentDots, FaTimes, FaPaperPlane, FaEnvelope } from 'react-icons/fa
 import { PERSONAL_INFO } from '@/utils/constants';
 import { answer, GREETING, SUGGESTIONS } from '@/utils/chatbot';
 import { CHAT_EVENT } from './Shortcuts';
+import { BOT_NAMES, getSkin } from '@/utils/skin';
 
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
@@ -13,12 +14,21 @@ export default function ChatBot() {
   const [typing, setTyping] = useState(false);
   const [messages, setMessages] = useState([{ from: 'bot', ...GREETING }]);
   const ctxRef = useRef({});
+  const [skin, setSkin] = useState('notebook');
+  const botName = BOT_NAMES[skin] || 'Ask Jas';
   const endRef = useRef(null);
   const inputRef = useRef(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages, typing, open]);
+
+  useEffect(() => {
+    const sync = () => setSkin(getSkin());
+    sync();
+    window.addEventListener('portfolio:skin', sync);
+    return () => window.removeEventListener('portfolio:skin', sync);
+  }, []);
 
   useEffect(() => {
     const onOpen = () => setOpen(true);
@@ -60,7 +70,7 @@ export default function ChatBot() {
         {open && (
           <motion.div
             role="dialog"
-            aria-label="Portfolio assistant"
+            aria-label={`${botName}, portfolio assistant`}
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
@@ -69,8 +79,8 @@ export default function ChatBot() {
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-dark-700/50">
               <div>
-                <p className="text-sm font-semibold text-white">Ask about Jaswanth</p>
-                <p className="text-[11px] text-gray-500">Automated assistant · answers from this portfolio</p>
+                <p className="text-sm font-semibold text-white">{botName}</p>
+                <p className="text-[11px] text-gray-500">Automated assistant. Answers from this portfolio.</p>
               </div>
               <div className="flex items-center gap-1">
               {hasUser && (
@@ -195,7 +205,7 @@ export default function ChatBot() {
         onClick={() => setOpen((o) => !o)}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.96 }}
-        aria-label={open ? 'Close chat' : 'Open chat assistant'}
+        aria-label={open ? 'Close chat' : `Open ${botName}, chat assistant`}
         className="fixed z-[60] bottom-5 right-4 sm:right-6 w-14 h-14 rounded-full flex items-center justify-center text-dark-950 shadow-lg"
         style={{ background: 'linear-gradient(135deg, #14b8a6, #0ea5e9)', boxShadow: '0 8px 30px rgba(20,184,166,0.35)' }}
       >
