@@ -172,17 +172,17 @@ export default function SkillsSection() {
 
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <AnimatedSection className="text-center mb-20">
+        <AnimatedSection className="mb-20">
           <AnimatedItem>
             <span className="section-label">Expertise</span>
           </AnimatedItem>
           <AnimatedItem>
             <h2 className="section-title">
-              Skills and <span className="gradient-text">tools</span>
+              Skills and tools
             </h2>
           </AnimatedItem>
           <AnimatedItem>
-            <p className="section-subtitle mx-auto">
+            <p className="section-subtitle">
               The tools I use day to day, from pulling and cleaning data to modeling it and
               putting it in front of decision makers.
             </p>

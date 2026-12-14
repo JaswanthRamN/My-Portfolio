@@ -1,0 +1,116 @@
+/* ===== Styles. <html data-skin="notebook|terminal|blueprint|executive">. Notebook is the default. =====
+   Shared rules keep every style flat: solid surfaces, thin borders, no glow, no glass, no gradient text. */
+
+/* ---------- shared: flat surfaces ---------- */
+html[data-skin] .orb, html[data-skin] .grid-bg, html[data-skin] canvas.bg-canvas { display: none !important; }
+html[data-skin] .noise-overlay::after { display: none; }
+html[data-skin] .glass-card, html[data-skin] .project-card, html[data-skin] .experience-card, html[data-skin] .education-card,
+html[data-skin] .skill-category-card, html[data-skin] .contact-card, html[data-skin] .stat-card, html[data-skin] .cell {
+  background: rgb(var(--dark-900)); backdrop-filter: none; -webkit-backdrop-filter: none;
+  border: 1px solid rgb(var(--dark-700)); border-radius: 6px; box-shadow: none; transform: none !important;
+  transition: border-color .2s;
+}
+html[data-skin] .glass-card::before, html[data-skin] .stat-card::after, html[data-skin] .project-card::before { display: none; }
+html[data-skin] .glass-card:hover, html[data-skin] .project-card:hover, html[data-skin] .experience-card:hover,
+html[data-skin] .skill-category-card:hover, html[data-skin] .contact-card:hover { border-color: rgb(var(--cyan-500) / .55); box-shadow: none; }
+html[data-skin] .skill-category-card.active { box-shadow: none; border-color: rgb(var(--cyan-500)); }
+html[data-skin] .cell { padding: 1.25rem 1.5rem; }
+html[data-skin] .gradient-text, html[data-skin] .gradient-text-static {
+  background: none !important; -webkit-text-fill-color: currentColor; color: inherit; animation: none;
+}
+html[data-skin] .text-glow { text-shadow: none; }
+html[data-skin] .header-glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgb(var(--dark-950) / .96); box-shadow: none; }
+html[data-skin] .bg-gradient-to-r { background-image: none; background-color: rgb(var(--dark-700)); }
+html[data-skin] header .bg-gradient-to-r { background-color: rgb(var(--cyan-500)); }
+html[data-skin] .glow-divider { background: rgb(var(--dark-700)); }
+html[data-skin] .btn-primary {
+  background: rgb(var(--cyan-500)) !important; box-shadow: none !important; border-radius: 4px; transform: none !important;
+  color: #fff; font-weight: 600;
+}
+html:not(.light)[data-skin] .btn-primary { color: rgb(var(--dark-950)); }
+html[data-skin] .btn-primary:hover { background: rgb(var(--cyan-400)) !important; }
+html[data-skin] .btn-secondary { border-radius: 4px; background: transparent; box-shadow: none; transform: none !important; border-color: rgb(var(--dark-600)); color: rgb(var(--dark-100)); }
+html[data-skin] .btn-secondary:hover { border-color: rgb(var(--cyan-500)); background: transparent; box-shadow: none; }
+html[data-skin] .social-icon-btn:hover { box-shadow: none; }
+html[data-skin] .tag { border-radius: 3px; font-family: var(--font-mono), ui-monospace, monospace; font-size: .72rem; background: rgb(var(--dark-800)); border-color: rgb(var(--dark-700)); color: rgb(var(--dark-200)); box-shadow: none; }
+html[data-skin] .tag:hover { box-shadow: none; border-color: rgb(var(--cyan-500) / .6); }
+html[data-skin] .section-label {
+  text-transform: none; letter-spacing: 0; font-family: var(--font-mono), ui-monospace, monospace; font-size: .85rem; font-weight: 500;
+  color: rgb(var(--dark-300)); gap: .6rem;
+}
+html[data-skin] .section-label::before, html[data-skin] .section-label::after { background: none; width: auto; height: auto; }
+html[data-skin] .section-label::after { content: ''; }
+html[data-skin] .fixed.rounded-full.w-14 { background: rgb(var(--cyan-500)) !important; box-shadow: none !important; color: #fff; }
+html[data-skin] section { background-image: none; }
+html[data-skin] main section .mx-auto { margin-left: 0; margin-right: 0; }
+html[data-skin] .uppercase { text-transform: none; }
+html[data-skin] [class*='tracking-'] { letter-spacing: normal; }
+html[data-skin] .rounded-2xl, html[data-skin] .rounded-xl { border-radius: 6px; }
+html[data-skin] button.rounded-full:not(.w-14), html[data-skin] a.rounded-full:not(.w-14) { border-radius: 4px; }
+html[data-skin] .shadow-lg, html[data-skin] .shadow-xl, html[data-skin] .shadow-2xl { box-shadow: none; }
+
+/* ================= NOTEBOOK (default) =================
+   Paper #F6F7F9 / ink #1B2430 / prompt blue / rust output accent / charcoal #1E2026 in dark mode */
+html:not(.light)[data-skin='notebook'] {
+  --dark-600: 88 94 106; --dark-700: 62 67 77; --dark-800: 46 50 58; --dark-900: 37 40 47; --dark-950: 30 32 38;
+  --cyan-200: 254 215 170; --cyan-300: 253 186 116; --cyan-400: 251 146 60; --cyan-500: 234 112 40; --cyan-600: 234 88 12; --cyan-700: 194 65 12;
+  --c-teal: 251 146 60; --c-amber: 125 160 255; --c-orange: 253 186 116; --c-sky: 125 160 255; --c-good: 134 239 172; --c-warn: 251 191 36;
+}
+html.light[data-skin='notebook'] {
+  --dark-950: 246 247 249; --dark-900: 255 255 255; --dark-800: 238 240 244; --dark-700: 218 222 230; --dark-600: 190 196 208;
+  --cyan-200: 154 52 18; --cyan-300: 154 52 18; --cyan-400: 194 65 12; --cyan-500: 194 65 12; --cyan-600: 175 58 10; --cyan-700: 154 52 18;
+  --c-teal: 194 65 12; --c-amber: 47 75 168; --c-orange: 154 52 18; --c-sky: 47 75 168; --c-good: 21 128 61; --c-warn: 180 83 9;
+}
+html[data-skin='notebook'] body { font-family: var(--font-serif), Georgia, serif; font-size: 1.0625rem; line-height: 1.7; }
+html[data-skin='notebook'] button, html[data-skin='notebook'] input, html[data-skin='notebook'] textarea, html[data-skin='notebook'] select { font-family: inherit; }
+html[data-skin='notebook'] h1, html[data-skin='notebook'] h2, html[data-skin='notebook'] h3, html[data-skin='notebook'] h4 {
+  font-family: var(--font-serif), Georgia, serif; font-weight: 600; letter-spacing: -0.012em;
+}
+html[data-skin='notebook'] .btn-primary, html[data-skin='notebook'] .btn-secondary, html[data-skin='notebook'] header nav button { font-family: var(--font-mono), ui-monospace, monospace; font-size: .85rem; font-weight: 500; }
+html[data-skin='notebook'] main { counter-reset: cell; }
+html[data-skin='notebook'] .section-label, html[data-skin='notebook'] .hero-prompt { counter-increment: cell; }
+html[data-skin='notebook'] .section-label::before, html[data-skin='notebook'] .hero-prompt::before {
+  content: 'In [' counter(cell) ']:'; color: rgb(var(--c-amber)); margin-right: .6rem; font-weight: 500;
+}
+html[data-skin='notebook'] .hero-prompt { color: rgb(var(--dark-300)); }
+html[data-skin='notebook'] .cell { border-left: 3px solid rgb(var(--c-amber)); border-radius: 4px; }
+html[data-skin='notebook'] .cell-prompt::before { content: 'Out:'; color: rgb(var(--cyan-500)); margin-right: .6rem; }
+
+/* ================= EXECUTIVE (previous teal look, flattened) ================= */
+html[data-skin='executive'] .section-label::before { content: ''; }
+html[data-skin='executive'] .hero-prompt::before, html[data-skin='executive'] .cell-prompt::before { content: ''; }
+
+/* ================= TERMINAL ================= */
+html:not(.light)[data-skin='terminal'] {
+  --dark-600: 40 48 46; --dark-700: 34 44 41; --dark-800: 20 26 24; --dark-900: 12 16 15; --dark-950: 7 10 9;
+  --cyan-200: 187 247 208; --cyan-300: 134 239 172; --cyan-400: 74 222 128; --cyan-500: 34 197 94; --cyan-600: 22 163 74; --cyan-700: 21 128 61;
+  --c-teal: 74 222 128; --c-amber: 251 191 36; --c-orange: 253 186 116; --c-sky: 163 230 53; --c-good: 74 222 128; --c-warn: 251 191 36;
+}
+html.light[data-skin='terminal'] {
+  --dark-950: 250 250 246; --dark-900: 255 255 255; --dark-800: 241 243 238; --dark-700: 221 226 218; --dark-600: 200 207 196;
+  --cyan-200: 21 128 61; --cyan-300: 21 101 52; --cyan-400: 21 101 52; --cyan-500: 22 163 74; --cyan-600: 21 128 61; --cyan-700: 20 83 45;
+  --c-teal: 21 101 52; --c-amber: 161 72 7; --c-orange: 194 65 12; --c-sky: 63 98 18; --c-good: 21 128 61; --c-warn: 180 83 9;
+}
+html[data-skin='terminal'] body, html[data-skin='terminal'] h1, html[data-skin='terminal'] h2, html[data-skin='terminal'] h3 { font-family: var(--font-mono), ui-monospace, monospace; letter-spacing: -0.01em; }
+html[data-skin='terminal'] .section-label::before { content: '$'; color: rgb(var(--cyan-400)); }
+html[data-skin='terminal'] .hero-prompt::before { content: '$ whoami  '; color: rgb(var(--cyan-400)); }
+html[data-skin='terminal'] .cell-prompt::before { content: '> '; color: rgb(var(--cyan-400)); }
+
+/* ================= BLUEPRINT ================= */
+html:not(.light)[data-skin='blueprint'] {
+  --dark-950: 8 20 52; --dark-900: 11 28 68; --dark-800: 15 38 88; --dark-700: 44 78 146; --dark-600: 70 108 180;
+  --gray-300: 209 224 245; --gray-400: 176 198 232; --gray-500: 150 176 218; --gray-600: 135 163 208;
+  --cyan-200: 224 242 254; --cyan-300: 186 230 253; --cyan-400: 125 211 252; --cyan-500: 56 189 248; --cyan-600: 14 165 233; --cyan-700: 3 105 161;
+  --c-teal: 125 211 252; --c-amber: 253 224 71; --c-orange: 253 186 116; --c-sky: 186 230 253; --c-good: 134 239 172; --c-warn: 253 224 71;
+}
+html.light[data-skin='blueprint'] {
+  --dark-950: 244 248 255; --dark-900: 255 255 255; --dark-800: 232 240 252; --dark-700: 190 210 240; --dark-600: 150 180 225;
+  --cyan-200: 30 64 175; --cyan-300: 30 64 175; --cyan-400: 30 64 175; --cyan-500: 37 99 235; --cyan-600: 30 64 175; --cyan-700: 30 58 138;
+  --c-teal: 30 64 175; --c-amber: 154 52 18; --c-orange: 154 52 18; --c-sky: 3 105 161; --c-good: 21 128 61; --c-warn: 180 83 9;
+}
+html[data-skin='blueprint'] body, html[data-skin='blueprint'] h1, html[data-skin='blueprint'] h2, html[data-skin='blueprint'] h3 { font-family: var(--font-mono), ui-monospace, monospace; letter-spacing: -0.01em; }
+html[data-skin='blueprint'] .section-label::before { content: '+'; color: rgb(var(--cyan-400)); }
+html[data-skin='blueprint'] .hero-prompt::before, html[data-skin='blueprint'] .cell-prompt::before { content: '+ '; color: rgb(var(--cyan-400)); }
+html[data-skin='blueprint'] .glass-card, html[data-skin='blueprint'] .project-card, html[data-skin='blueprint'] .experience-card,
+html[data-skin='blueprint'] .skill-category-card, html[data-skin='blueprint'] .contact-card, html[data-skin='blueprint'] .cell { border-style: dashed; border-radius: 2px; }
+html[data-skin] #skills [class*='px-'].rounded-full { border-radius: 4px; }

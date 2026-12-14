@@ -26,7 +26,7 @@ function TimelineItem({ exp, index, isLast }) {
           transition={{ duration: 1.2, delay: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
           className="absolute left-[18px] md:left-[22px] top-12 w-[1px]"
           style={{
-            background: 'linear-gradient(to bottom, rgba(20, 184, 166, 0.4), rgba(14, 165, 233, 0.15), transparent)',
+            background: 'rgb(var(--dark-600))',
           }}
         />
       )}
@@ -39,19 +39,10 @@ function TimelineItem({ exp, index, isLast }) {
         className="absolute left-0 top-0 flex items-center justify-center"
       >
         <div className="relative">
-          {/* Pulse ring */}
-          {index === 0 && (
-            <motion.div
-              className="absolute inset-[-6px] rounded-full"
-              animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0, 0.3] }}
-              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-              style={{ border: '1px solid rgba(20, 184, 166, 0.3)' }}
-            />
-          )}
           <div className="w-[38px] h-[38px] md:w-[46px] md:h-[46px] rounded-full flex items-center justify-center relative">
             <div className="absolute inset-0 rounded-full bg-dark-900 border border-cyan-500/30" />
             <div className="absolute inset-0 rounded-full" style={{
-              boxShadow: index === 0 ? '0 0 20px rgba(20, 184, 166, 0.25)' : '0 0 10px rgba(20, 184, 166, 0.1)',
+              boxShadow: 'none',
             }} />
             <FaBriefcase className="w-3.5 h-3.5 text-cyan-400 relative z-10" />
           </div>
@@ -76,7 +67,7 @@ function TimelineItem({ exp, index, isLast }) {
               style={{
                 color: index === 0 ? 'rgb(var(--c-teal) / 0.95)' : 'rgb(var(--gray-400) / 0.95)',
                 background: index === 0 ? 'rgb(var(--c-teal) / 0.1)' : 'rgb(var(--gray-400) / 0.08)',
-                borderColor: index === 0 ? 'rgba(20, 184, 166, 0.2)' : 'rgba(156, 163, 175, 0.1)',
+                borderColor: index === 0 ? 'rgb(var(--cyan-500) / 0.45)' : 'rgb(var(--dark-700))',
               }}
             >
               {index === 0 && (
@@ -139,7 +130,7 @@ function EducationCard({ edu, index }) {
       <div className="education-card group">
         <div className="flex items-start gap-4">
           <div
-            className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300 group-hover:shadow-glow-sm"
+            className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-300"
             style={{
               background: 'rgba(245, 158, 11, 0.08)',
               border: '1px solid rgba(245, 158, 11, 0.15)',
@@ -171,17 +162,17 @@ export default function ExperienceSection() {
 
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <AnimatedSection className="text-center mb-20">
+        <AnimatedSection className="mb-20">
           <AnimatedItem>
             <span className="section-label">Journey</span>
           </AnimatedItem>
           <AnimatedItem>
             <h2 className="section-title">
-              Experience & <span className="gradient-text">Education</span>
+              Experience & Education
             </h2>
           </AnimatedItem>
           <AnimatedItem>
-            <p className="section-subtitle mx-auto">
+            <p className="section-subtitle">
               Building analytics systems and delivering data-driven insights across
               operational, sales, and strategic domains.
             </p>
@@ -199,7 +190,7 @@ export default function ExperienceSection() {
             >
               <div
                 className="w-9 h-9 rounded-lg flex items-center justify-center"
-                style={{ background: 'rgba(20, 184, 166, 0.08)', border: '1px solid rgba(20, 184, 166, 0.15)' }}
+                style={{ background: 'rgb(var(--dark-800))', border: '1px solid rgb(var(--dark-700))' }}
               >
                 <FaBriefcase className="text-cyan-400 text-sm" />
               </div>

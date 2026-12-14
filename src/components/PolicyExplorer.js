@@ -56,17 +56,17 @@ export default function PolicyExplorer() {
   return (
     <section id="explore" className="section-padding relative overflow-hidden">
       <div className="container-custom relative z-10">
-        <AnimatedSection className="text-center mb-14">
+        <AnimatedSection className="mb-14">
           <AnimatedItem>
             <span className="section-label">Try it</span>
           </AnimatedItem>
           <AnimatedItem>
             <h2 className="section-title">
-              Which fix works <span className="gradient-text">best?</span>
+              Which fix works best?
             </h2>
           </AnimatedItem>
           <AnimatedItem>
-            <p className="section-subtitle mx-auto">
+            <p className="section-subtitle">
               Results from my supply chain simulation: a key supplier shuts down for 20 days during a demand spike.
               Pick a response and see how it changes fill rate, cost and recovery. 30 simulated runs per option, synthetic data.
             </p>

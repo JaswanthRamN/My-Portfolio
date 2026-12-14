@@ -7,6 +7,7 @@ import { PROJECTS, SKILLS, PERSONAL_INFO } from '@/utils/constants';
 import { NOTES } from '@/data/notes';
 import { FILTER_EVENT, skillProjectIds, showProjectsForSkill } from '@/utils/projectFilters';
 import { usePrefs } from './Providers';
+import { SKINS, setSkin } from '@/utils/skin';
 import { CHAT_EVENT, HELP_EVENT, PALETTE_EVENT } from './Shortcuts';
 
 export default function CommandPalette() {
@@ -39,6 +40,7 @@ export default function CommandPalette() {
       { g: 'Go to', label: 'Projects', run: goSection('projects') },
       { g: 'Go to', label: 'Which fix works best? (explorer)', k: 'simulation supply chain try', run: goSection('explore') },
       { g: 'Go to', label: 'Experience', run: goSection('experience') },
+      { g: 'Go to', label: 'How I work', k: 'process', run: goSection('process') },
       { g: 'Go to', label: 'Skills', run: goSection('skills') },
       { g: 'Go to', label: 'Contact', k: 'email hire', run: goSection('contact') },
       { g: 'Go to', label: '30-second summary', k: 'recruiter quick short', run: goPage('/summary') },
@@ -67,6 +69,7 @@ export default function CommandPalette() {
             run: () => (n && pathname === '/' ? showProjectsForSkill(s) : router.push('/#skills')),
           };
         }),
+      ...SKINS.map((x) => ({ g: 'Action', label: `Style: ${x.label}`, k: 'theme look design', run: () => setSkin(x.id) })),
       { g: 'Action', label: 'Switch dark / light mode', k: 'theme', run: toggleTheme },
       { g: 'Action', label: 'Calm mode (reduce motion)', k: 'animation', run: toggleCalm },
       { g: 'Action', label: 'Larger text', k: 'font size zoom', run: () => bumpFont(1) },

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import StyleSwitch from './StyleSwitch';
 import ShareDialog from './ShareDialog';
 import { HELP_EVENT } from './Shortcuts';
 import { usePrefs } from './Providers';
@@ -74,6 +75,7 @@ export default function Footer() {
           <Link href="/summary" className="font-medium text-gray-500 hover:text-cyan-400 transition-colors">30-second summary</Link>
           <Link href="/notes" className="font-medium text-gray-500 hover:text-cyan-400 transition-colors">Notes</Link>
           <ShareDialog />
+          <StyleSwitch />
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event(HELP_EVENT))}

@@ -102,6 +102,8 @@ function ContactCard({ item, index }) {
   );
 }
 
+const ROLES = ['Data Analyst', 'Business Intelligence Analyst', 'Analytics Engineer', 'Supply Chain Analyst', 'Operations Analyst'];
+
 const TOPICS = [
   {
     key: 'hiring',
@@ -160,21 +162,20 @@ export default function ContactSection() {
       </div>
 
       <div className="container-custom relative z-10">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-4xl">
           {/* Section Header */}
-          <AnimatedSection className="text-center mb-16">
+          <AnimatedSection className="mb-16">
             <AnimatedItem>
               <span className="section-label">Connect</span>
             </AnimatedItem>
             <AnimatedItem>
               <h2 className="section-title">
-                Let's Build Something <span className="gradient-text">Together</span>
+                Get in touch
               </h2>
             </AnimatedItem>
             <AnimatedItem>
-              <p className="section-subtitle mx-auto">
-                Interested in collaborating on data analytics projects or discussing opportunities?
-                I'd be happy to hear from you.
+              <p className="section-subtitle">
+                I'm looking for Data Analyst roles. Email is the quickest way to reach me.
               </p>
             </AnimatedItem>
           </AnimatedSection>
@@ -186,22 +187,34 @@ export default function ContactSection() {
             ))}
           </div>
 
+          {/* Roles */}
+          <div className="cell mb-10">
+            <p className="cell-prompt font-mono text-xs text-gray-500">Roles I'm open to</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {ROLES.map((r) => (
+                <li key={r} className="tag">{r}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-gray-400 max-w-[60ch]">
+              Based in Baltimore, MD. Strongest in sales, operations and supply chain analytics, and in connecting CRM and ERP data.
+            </p>
+          </div>
+
           {/* CTA */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4 }}
-            className="text-center"
           >
-            <div role="group" aria-label="What is your email about?" className="flex flex-wrap justify-center gap-2 mb-6">
+            <div role="group" aria-label="What is your email about?" className="flex flex-wrap gap-2 mb-6">
               {TOPICS.map((x) => (
                 <button
                   key={x.key}
                   type="button"
                   aria-pressed={topic === x.key}
                   onClick={() => setTopic(topic === x.key ? null : x.key)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+                  className={`px-4 py-2 rounded-[4px] text-sm font-medium border transition-colors ${
                     topic === x.key
                       ? 'border-cyan-500/60 bg-cyan-500/15 text-cyan-300'
                       : 'border-dark-700/50 text-gray-400 hover:text-white hover:border-cyan-500/30'
@@ -213,13 +226,10 @@ export default function ContactSection() {
             </div>
             <motion.a
               href={href}
-              whileHover={{ scale: 1.04, boxShadow: '0 0 50px rgba(20, 184, 166, 0.35)' }}
-              whileTap={{ scale: 0.98 }}
-              className="btn-primary text-lg px-10 py-4 group"
+              className="btn-primary"
             >
               <FaEnvelope className="w-5 h-5" />
               <span>Send me an email</span>
-              <FaArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </motion.a>
           </motion.div>
         </div>

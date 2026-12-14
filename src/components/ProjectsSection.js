@@ -124,7 +124,7 @@ function ProjectCard({ project, index }) {
             {/* Key findings */}
             <div className="mb-8">
             {project.findings && (
-              <div className="p-5 rounded-xl border border-cyan-500/20" style={{ background: 'rgba(20, 184, 166, 0.04)' }}>
+              <div className="p-5 rounded-md border border-dark-700" style={{ background: 'rgb(var(--dark-800))' }}>
                 <h4 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-cyan-300 mb-4">
                   What I found
                   <span className="normal-case tracking-normal font-medium text-gray-500">(synthetic data)</span>
@@ -255,17 +255,17 @@ export default function ProjectsSection() {
 
       <div className="container-custom relative z-10">
         {/* Section Header */}
-        <AnimatedSection className="text-center mb-14">
+        <AnimatedSection className="mb-14">
           <AnimatedItem>
             <span className="section-label">Portfolio</span>
           </AnimatedItem>
           <AnimatedItem>
             <h2 className="section-title">
-              Featured <span className="gradient-text">Projects</span>
+              Projects you can open and check
             </h2>
           </AnimatedItem>
           <AnimatedItem>
-            <p className="section-subtitle mx-auto">
+            <p className="section-subtitle">
               Each project starts with a business question and ends with an answer. All use synthetic or public data.
             </p>
           </AnimatedItem>
@@ -273,7 +273,7 @@ export default function ProjectsSection() {
 
         {/* Filters */}
         <div id="project-filters" className="max-w-6xl mx-auto mb-10 scroll-mt-24">
-          <div role="group" aria-label="Filter projects" className="flex flex-wrap justify-center gap-2">
+          <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
             {PRESET_FILTERS.map((f) => (
               <button
                 key={f.key}
@@ -301,7 +301,7 @@ export default function ProjectsSection() {
               </button>
             )}
           </div>
-          <p className="mt-3 text-center text-xs text-gray-500" aria-live="polite">
+          <p className="mt-3 text-xs text-gray-500" aria-live="polite">
             Showing {visible.length} of {PROJECTS.length} projects
           </p>
         </div>
@@ -316,7 +316,7 @@ export default function ProjectsSection() {
         {/* More projects */}
         {more.length > 0 && (
         <div className="max-w-6xl mx-auto mt-20">
-          <h3 className="text-2xl font-bold text-white mb-8 text-center">More projects</h3>
+          <h3 className="text-2xl font-bold text-white mb-8">More projects</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {more.map((project) => (
               <a

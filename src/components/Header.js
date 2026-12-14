@@ -12,6 +12,7 @@ import { PALETTE_EVENT } from '@/components/Shortcuts';
 const navItems = [
   { label: 'Work', id: 'projects' },
   { label: 'Experience', id: 'experience' },
+  { label: 'Process', id: 'process' },
   { label: 'Skills', id: 'skills' },
   { label: 'Contact', id: 'contact' },
 ];
@@ -111,7 +112,7 @@ export default function Header() {
                     <motion.span
                       layoutId="activeNav"
                       className="absolute inset-0 rounded-lg"
-                      style={{ background: 'rgba(20, 184, 166, 0.06)', border: '1px solid rgba(20, 184, 166, 0.12)' }}
+                      style={{ background: 'rgb(var(--cyan-500) / 0.12)', border: '1px solid rgb(var(--cyan-500) / 0.3)' }}
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}

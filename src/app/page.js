@@ -3,6 +3,7 @@ import ProjectsSection from '@/components/ProjectsSection';
 import PolicyExplorer from '@/components/PolicyExplorer';
 import SkillsSection from '@/components/SkillsSection';
 import ExperienceSection from '@/components/ExperienceSection';
+import HowIWork from '@/components/HowIWork';
 import ContactSection from '@/components/ContactSection';
 
 export default function Home() {
@@ -10,8 +11,9 @@ export default function Home() {
     <>
       <HeroSection />
       <ProjectsSection />
-      <PolicyExplorer />
       <ExperienceSection />
+      <HowIWork />
+      <PolicyExplorer />
       <SkillsSection />
       <ContactSection />
     </>

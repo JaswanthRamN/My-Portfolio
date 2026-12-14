@@ -1,5 +1,6 @@
 import './globals.css'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import './skins.css'
+import { Inter, JetBrains_Mono, Source_Serif_4 } from 'next/font/google'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ScrollProgress from '@/components/ScrollProgress'
@@ -11,6 +12,12 @@ import { SITE_NAME, SITE_DESCRIPTION, PERSONAL_INFO } from '@/utils/constants'
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+  display: 'swap',
+})
+
+const sourceSerif = Source_Serif_4({
+  subsets: ['latin'],
+  variable: '--font-serif',
   display: 'swap',
 })
 
@@ -59,11 +66,11 @@ const PERSON_LD = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-skin="notebook" className={`${inter.variable} ${jetbrainsMono.variable} ${sourceSerif.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}try{var c=localStorage.getItem('calm');if(c==='1'||(c===null&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('calm')}catch(e){}try{var f=localStorage.getItem('fs');if(f==='1')document.documentElement.style.fontSize='112.5%';if(f==='2')document.documentElement.style.fontSize='125%'}catch(e){}" }} />
+        <script dangerouslySetInnerHTML={{ __html: "try{var k=localStorage.getItem('skin');document.documentElement.setAttribute('data-skin',['notebook','terminal','blueprint','executive'].indexOf(k)>-1?k:'notebook')}catch(e){document.documentElement.setAttribute('data-skin','notebook')}try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}try{var c=localStorage.getItem('calm');if(c==='1'||(c===null&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('calm')}catch(e){}try{var f=localStorage.getItem('fs');if(f==='1')document.documentElement.style.fontSize='112.5%';if(f==='2')document.documentElement.style.fontSize='125%'}catch(e){}" }} />
       </head>
-      <body className="font-sans noise-overlay">
+      <body className="font-sans">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }} />
         <Providers>
           <ScrollProgress />
